@@ -1,0 +1,7 @@
+.terraform/
+*.tfstate*
+tfplan
+__pycache__/
+.env
+frontend/config.js
+gha-creds-*.json

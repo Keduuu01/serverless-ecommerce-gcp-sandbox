@@ -1,0 +1,82 @@
+[
+ {
+  "product_id": "b001",
+  "name": "Small Steps, Long Roads",
+  "category": "habits",
+  "price": 15,
+  "emoji": "📘",
+  "description": "Nisha Das"
+ },
+ {
+  "product_id": "b002",
+  "name": "The Ten-Minute Start",
+  "category": "habits",
+  "price": 12,
+  "emoji": "📘",
+  "description": "Rohit Menon"
+ },
+ {
+  "product_id": "b003",
+  "name": "Mornings That Work",
+  "category": "habits",
+  "price": 11.5,
+  "emoji": "📘",
+  "description": "Priya Kulkarni"
+ },
+ {
+  "product_id": "b004",
+  "name": "The Unhurried Mind",
+  "category": "mindset",
+  "price": 13.5,
+  "emoji": "📘",
+  "description": "Carl Weiss"
+ },
+ {
+  "product_id": "b005",
+  "name": "Begin Again Gently",
+  "category": "mindset",
+  "price": 12.5,
+  "emoji": "📘",
+  "description": "Farah Ali"
+ },
+ {
+  "product_id": "b006",
+  "name": "Quiet Confidence",
+  "category": "mindset",
+  "price": 14,
+  "emoji": "📘",
+  "description": "Lena Hart"
+ },
+ {
+  "product_id": "b007",
+  "name": "Your First Job, Well Done",
+  "category": "career",
+  "price": 16,
+  "emoji": "📘",
+  "description": "Arjun Sen"
+ },
+ {
+  "product_id": "b008",
+  "name": "Speak Up Simply",
+  "category": "career",
+  "price": 13,
+  "emoji": "📘",
+  "description": "Meera Rao"
+ },
+ {
+  "product_id": "b009",
+  "name": "Rupee by Rupee",
+  "category": "money",
+  "price": 10,
+  "emoji": "📘",
+  "description": "Sanjay Iyer"
+ },
+ {
+  "product_id": "b010",
+  "name": "The Calm Budget",
+  "category": "money",
+  "price": 12,
+  "emoji": "📘",
+  "description": "Tom Okafor"
+ }
+]

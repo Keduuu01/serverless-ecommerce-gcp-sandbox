@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mastermind Books</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=Literata:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1f8;--card:#fff;--ink:#17224d;--muted:#5b6485;--blue:#2b47c9;--gold:#f2b33d;--wood:#a9774c}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Literata,Georgia,serif}
+h1,h2,h3,header b,.cover{font-family:"Bricolage Grotesque",sans-serif;line-height:1.1}
+.hidden{display:none!important}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+header{display:flex;flex-wrap:wrap;gap:14px;align-items:center;padding:14px 5vw;background:var(--ink);color:#fff}
+header b{font-size:1.5rem;margin-right:auto}
+header button{color:#fff}
+header .active{border-bottom:3px solid var(--gold)}
+.btn{background:var(--blue);color:#fff;padding:7px 16px;border-radius:6px}
+.btn.ghost{background:none;border:1px solid currentColor;color:inherit}
+.btn:disabled{opacity:.45;cursor:default}
+#badge{background:var(--gold);color:var(--ink);border-radius:99px;padding:0 7px}
+main{max-width:1100px;margin:auto;padding:32px 5vw}
+.layout{display:grid;grid-template-columns:190px 1fr;gap:36px}
+input{width:100%;padding:10px 12px;border:1px solid #c6cce0;border-radius:6px;background:var(--card)}
+#chips{display:flex;flex-direction:column;margin-top:18px}
+.chip{text-align:left;padding:7px 12px;border-left:3px solid transparent;text-transform:capitalize}
+.chip.active{border-color:var(--blue);font-weight:600;background:var(--card)}
+h1{font-size:2.4rem;margin-bottom:24px}
+#products{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));row-gap:34px}
+.book{display:flex;flex-direction:column;align-items:center;text-align:center}
+.cover{width:118px;height:172px;display:flex;align-items:center;padding:12px;font-weight:800;font-size:1.15rem;color:#fff;background:var(--blue);border-radius:2px 8px 8px 2px;box-shadow:inset 7px 0 rgba(0,0,0,.22)}
+.t-mindset{background:#17224d}.t-money{background:#f2b33d;color:#17224d}.t-career{background:#c43d63}
+.shelf{align-self:stretch;height:12px;background:var(--wood);margin-bottom:10px}
+.book small{color:var(--muted);padding:0 8px}
+.book .btn{margin-top:auto}
+.empty{color:var(--muted);padding:24px 0}
+.overlay{position:fixed;inset:0;background:rgba(23,34,77,.55)}
+#drawer{position:fixed;top:0;right:0;bottom:0;width:min(380px,100%);background:var(--card);padding:22px;overflow:auto}
+.item,.order .top,.order .line,.order .sum,.head{display:flex;gap:12px;align-items:center;justify-content:space-between}
+.item{padding:10px 0;border-bottom:1px solid #dde1ee}
+.item .meta{flex:1;display:flex;flex-direction:column}
+.qty button{padding:0 9px}
+.sum{font-weight:600;margin:16px 0}
+.order{background:var(--card);padding:18px;margin-bottom:14px;border-radius:6px}
+#authModal{position:fixed;inset:0;display:grid;place-items:center;padding:16px}
+.box{position:relative;background:var(--card);padding:28px;border-radius:10px;width:min(380px,100%);display:grid;gap:12px}
+#authErr{color:#b3261e}
+.linkbtn{color:var(--blue)}
+#toasts{position:fixed;bottom:16px;left:16px;right:16px;display:grid;justify-items:center;gap:8px;pointer-events:none}
+.toast{background:var(--ink);color:#fff;padding:10px 16px;border-radius:6px}.toast.ok{background:#1d7a52}.toast.bad{background:#b3261e}
+@media(max-width:700px){.layout{grid-template-columns:1fr}#chips{flex-direction:row;overflow:auto}}
+</style></head><body>
+<header><b>Mastermind Books</b>
+<button id="nav-shop" class="active" onclick="show('shop')">Books</button>
+<button id="nav-orders" class="hidden" onclick="show('orders')">My orders</button>
+<button onclick="openCart()">Bag <span id="badge" class="hidden">0</span></button>
+<span id="email" class="hidden"></span>
+<button id="loginBtn" class="btn ghost" onclick="openAuth('login')">Log in</button>
+<button id="logoutBtn" class="btn ghost hidden" onclick="logout()">Log out</button></header>
+<main>
+<section id="view-shop" class="layout">
+<aside><input id="q" type="search" placeholder="Search by title" aria-label="Search by title" oninput="loadProducts()"><div id="chips"></div></aside>
+<div><h1>Books that help you grow</h1><div id="products"></div></div>
+</section>
+<section id="view-orders" class="hidden"><h1>My orders</h1><div id="orders"></div></section>
+</main>
+<div id="cartOverlay" class="overlay hidden" onclick="closeCart()"></div>
+<aside id="drawer" class="hidden"><div class="head"><h2>Your bag</h2><button onclick="closeCart()">Close</button></div>
+<div id="cartItems"></div><div class="sum"><span>Total</span><span id="cartTotal">$0.00</span></div>
+<button id="checkoutBtn" class="btn" onclick="checkout()">Place order</button></aside>
+<div id="authModal" class="hidden"><div class="overlay" onclick="closeAuth()"></div><div class="box">
+<h2 id="authTitle">Log in</h2><p id="authSub"></p>
+<input id="aEmail" type="email" placeholder="Email" autocomplete="email">
+<input id="aPw" type="password" placeholder="Password">
+<input id="aCode" class="hidden"><p id="authErr"></p>
+<button id="authBtn" class="btn" onclick="submitAuth()">Log in</button>
+<button id="authSwitch" class="linkbtn" onclick="switchAuth()">Create an account</button>
+<button id="resendBtn" class="linkbtn hidden" onclick="resendCode()">Resend link</button>
+</div></div>
+<div id="toasts"></div>
+<script src="config.js"></script>
+<script>
+const CFG = window.APP_CONFIG;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const money = n => "$" + Number(n).toFixed(2);
+
+let user = localStorage.email && localStorage.idToken ? localStorage.email : null;
+let cart = [];                       // [{product_id,name,price,qty,emoji}]
+let products = [], category = "", authMode = "login", pendingEmail = "", pendingToken = "";
+let pollTimers = [];
+
+/* ---------- helpers ---------- */
+function toast(msg, type = "") {
+  const t = document.createElement("div");
+  t.className = "toast " + type; t.textContent = msg;
+  $("toasts").appendChild(t); setTimeout(() => t.remove(), 4200);
+}
+
+const idp = async (method, body) => {
+  const r = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:${method}?key=${CFG.apiKey}`,
+    { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  const j = await r.json();
+  if (!r.ok) throw new Error((j.error && j.error.message || "Request failed").replace(/_/g, " "));
+  return j;
+};
+const sendVerification = idToken => idp("sendOobCode", { requestType: "VERIFY_EMAIL", idToken });
+
+async function refreshToken() {
+  if (!localStorage.refreshToken) return false;
+  try {
+    const r = await fetch(`https://securetoken.googleapis.com/v1/token?key=${CFG.apiKey}`,
+      { method: "POST", body: new URLSearchParams({ grant_type: "refresh_token", refresh_token: localStorage.refreshToken }) });
+    if (!r.ok) return false;
+    localStorage.idToken = (await r.json()).id_token; return true;
+  } catch { return false; }
+}
+
+async function api(path, opts = {}, retry = true) {
+  const headers = { ...(opts.headers || {}) };
+  if (localStorage.idToken) headers.Authorization = "Bearer " + localStorage.idToken;
+  const r = await fetch("/api" + path, { ...opts, headers });
+  if (r.status === 401 && user) {
+    if (retry && await refreshToken()) return api(path, opts, false);
+    logout(true); throw new Error("Session expired - please log in again");
+  }
+  return r.json();
+}
+
+/* ---------- views ---------- */
+function show(v) {
+  if (v === "orders" && !user) { openAuth("login"); return; }
+  $("view-shop").classList.toggle("hidden", v !== "shop");
+  $("view-orders").classList.toggle("hidden", v !== "orders");
+  $("nav-shop").classList.toggle("active", v === "shop");
+  $("nav-orders").classList.toggle("active", v === "orders");
+  if (v === "orders") loadOrders();
+  window.scrollTo(0, 0);
+}
+
+function renderAccount() {
+  $("email").textContent = user || ""; $("email").classList.toggle("hidden", !user);
+  $("loginBtn").classList.toggle("hidden", !!user);
+  $("logoutBtn").classList.toggle("hidden", !user);
+  $("nav-orders").classList.toggle("hidden", !user);
+}
+
+/* ---------- products ---------- */
+async function loadProducts() {
+  const params = new URLSearchParams();
+  if ($("q").value.trim()) params.set("q", $("q").value.trim());
+  if (category) params.set("category", category);
+  try {
+    const data = await api("/products?" + params.toString());
+    products = data.items || [];
+    if (!category && !$("q").value.trim()) renderChips();
+    renderProducts();
+  } catch (e) { toast(e.message, "bad"); }
+}
+
+function renderChips() {
+  const cats = ["", ...new Set(products.map(p => p.category))];
+  $("chips").innerHTML = cats.map(c =>
+    `<button class="chip ${c === category ? "active" : ""}" onclick="setCategory('${esc(c)}')">${c || "All"}</button>`).join("");
+}
+function setCategory(c) { category = c; $("q").value = ""; loadProducts().then(() => {
+  document.querySelectorAll(".chip").forEach(el => el.classList.toggle("active", (el.textContent === "All" ? "" : el.textContent) === c));
+}); }
+
+function renderProducts() {
+  if (!products.length) { $("products").innerHTML = `<div class="empty">No books match. Try another title.</div>`; return; }
+  $("products").innerHTML = products.map(p => `
+    <div class="book">
+      <div class="cover t-${esc(p.category)}">${esc(p.name)}</div>
+      <div class="shelf"></div>
+      <small>${esc(p.description)}</small>
+      <b>${money(p.price)}</b>
+      <button class="btn" onclick="addToCart('${esc(p.product_id)}')">Add to bag</button>
+    </div>`).join("");
+}
+
+/* ---------- cart ---------- */
+function persistGuest() { if (!user) localStorage.guestCart = JSON.stringify(cart); }
+async function saveCart() {
+  persistGuest();
+  if (user) { try { await api("/cart", { method: "PUT", body: JSON.stringify({ items: cart }) }); } catch (e) { toast(e.message, "bad"); } }
+}
+function renderCart() {
+  const count = cart.reduce((s, i) => s + i.qty, 0);
+  $("badge").textContent = count; $("badge").classList.toggle("hidden", !count);
+  $("cartTotal").textContent = money(cart.reduce((s, i) => s + i.qty * i.price, 0));
+  $("checkoutBtn").disabled = !count;
+  $("cartItems").innerHTML = cart.length ? cart.map(i => `
+    <div class="item"><div class="em">${esc(i.emoji || "📦")}</div>
+      <div class="meta"><b>${esc(i.name)}</b><span style="color:var(--muted)">${money(i.price)}</span></div>
+      <div class="qty"><button onclick="changeQty('${esc(i.product_id)}',-1)">−</button><span>${i.qty}</span><button onclick="changeQty('${esc(i.product_id)}',1)">+</button></div>
+    </div>`).join("") : `<div class="empty">Your bag is empty</div>`;
+}
+async function addToCart(id) {
+  const p = products.find(x => x.product_id === id); if (!p) return;
+  const f = cart.find(i => i.product_id === id);
+  f ? f.qty++ : cart.push({ product_id: p.product_id, name: p.name, price: p.price, emoji: p.emoji, qty: 1 });
+  renderCart(); toast(p.name + " added to cart"); await saveCart();
+}
+async function changeQty(id, d) {
+  const f = cart.find(i => i.product_id === id); if (!f) return;
+  f.qty += d; if (f.qty <= 0) cart = cart.filter(i => i.product_id !== id);
+  renderCart(); await saveCart();
+}
+function openCart() { $("cartOverlay").classList.remove("hidden"); $("drawer").classList.remove("hidden"); }
+function closeCart() { $("cartOverlay").classList.add("hidden"); $("drawer").classList.add("hidden"); }
+
+async function checkout() {
+  if (!user) { closeCart(); toast("Please log in to checkout"); openAuth("login"); return; }
+  $("checkoutBtn").disabled = true;
+  try {
+    await saveCart();
+    const r = await api("/cart/checkout", { method: "POST" });
+    if (r.message && r.total === undefined) { toast(r.message, "bad"); $("checkoutBtn").disabled = false; return; }
+    cart = []; renderCart(); closeCart();
+    toast(`Order placed (${money(r.total)}). Confirmation email sent to ${user}`, "ok");
+    show("orders");
+    pollTimers.forEach(clearTimeout);
+    pollTimers = [setTimeout(loadOrders, 3500), setTimeout(loadOrders, 8000)];
+  } catch (e) { toast(e.message, "bad"); $("checkoutBtn").disabled = false; }
+}
+
+/* ---------- orders ---------- */
+async function loadOrders() {
+  if (!user) return;
+  try {
+    const r = await api("/orders"); const list = r.orders || [];
+    $("orders").innerHTML = list.length ? list.map(o => {
+      const d = new Date(String(o.created_at).replace(" ", "T") + "Z");
+      return `<div class="order">
+        <div class="top"><b>Order #${esc(o.id)}</b><span class="status">${esc(o.status)}</span>
+          <span class="date">${isNaN(d) ? esc(o.created_at) : d.toLocaleString()}</span></div>
+        ${(o.items || []).map(i => `<div class="line"><span>${esc(i.name)} × ${esc(i.qty)}</span><span>${money(i.price * i.qty)}</span></div>`).join("")}
+        <div class="sum"><span>Total</span><span>${money(o.total)}</span></div></div>`;
+    }).join("") : `<div class="empty">No orders yet. Pick a book to start.</div>`;
+  } catch (e) { toast(e.message, "bad"); }
+}
+
+/* ---------- auth ---------- */
+function openAuth(mode) { setAuthMode(mode); $("authModal").classList.remove("hidden"); $("aEmail").focus(); }
+function closeAuth() { $("authModal").classList.add("hidden"); $("authErr").textContent = ""; }
+function switchAuth() { setAuthMode(authMode === "login" ? "signup" : "login"); }
+function setAuthMode(m) {
+  authMode = m; $("authErr").textContent = "";
+  const cfg = {
+    login:   ["Log in", "Welcome back to Mastermind Books.", "Log in", "Create an account"],
+    signup:  ["Create account", "Use an email you can open - we send your order confirmations there.", "Sign up", "I already have an account"],
+    confirm: ["Verify your email", "Click the link we emailed you (check spam), then continue.", "I have verified - log in", "Back to log in"]
+  }[m];
+  $("authTitle").textContent = cfg[0]; $("authSub").textContent = cfg[1];
+  $("authBtn").textContent = cfg[2]; $("authSwitch").textContent = cfg[3];
+  $("aCode").classList.add("hidden");
+  $("resendBtn").classList.toggle("hidden", m !== "confirm");
+  $("aPw").autocomplete = m === "login" ? "current-password" : "new-password";
+}
+
+async function submitAuth() {
+  const email = ($("aEmail").value.trim() || pendingEmail).toLowerCase(), pw = $("aPw").value;
+  $("authErr").textContent = ""; $("authBtn").disabled = true;
+  try {
+    if (authMode === "signup") {
+      const r = await idp("signUp", { email, password: pw, returnSecureToken: true });
+      await sendVerification(r.idToken);
+      pendingEmail = email; pendingToken = r.idToken; setAuthMode("confirm"); toast("Verification link sent to " + email, "ok");
+    } else {
+      await doLogin(email, pw);
+    }
+  } catch (e) {
+    $("authErr").textContent = e.message;
+  } finally { $("authBtn").disabled = false; }
+}
+
+async function doLogin(email, pw) {
+  const r = await idp("signInWithPassword", { email, password: pw, returnSecureToken: true });
+  const info = await idp("lookup", { idToken: r.idToken });
+  if (!info.users[0].emailVerified) {
+    pendingEmail = email; pendingToken = r.idToken; setAuthMode("confirm");
+    throw new Error("Open the link in your email first, then try again.");
+  }
+  localStorage.idToken = r.idToken;
+  localStorage.refreshToken = r.refreshToken;
+  localStorage.email = email; user = email;
+  closeAuth(); renderAccount(); toast("Welcome, " + email, "ok");
+  await mergeCartAfterLogin();
+}
+
+async function mergeCartAfterLogin() {
+  const guest = JSON.parse(localStorage.guestCart || "[]"); localStorage.removeItem("guestCart");
+  let server = [];
+  try { server = (await api("/cart")).items || []; } catch {}
+  const map = new Map();
+  [...server, ...guest].forEach(i => {
+    const p = products.find(x => x.product_id === i.product_id);
+    const e = map.get(i.product_id);
+    e ? (e.qty += i.qty) : map.set(i.product_id, { ...i, emoji: i.emoji || (p && p.emoji) });
+  });
+  cart = [...map.values()]; renderCart();
+  if (guest.length) await saveCart();
+}
+
+async function resendCode() {
+  try { await sendVerification(pendingToken); toast("New link sent", "ok"); }
+  catch (e) { $("authErr").textContent = e.message; }
+}
+
+function logout(expired) {
+  localStorage.clear(); user = null; cart = []; renderCart(); renderAccount(); show("shop");
+  if (!expired) toast("Logged out");
+}
+
+/* ---------- start ---------- */
+(async function init() {
+  renderAccount(); renderCart();
+  await loadProducts();
+  if (user) { await mergeCartAfterLogin(); }
+  else { cart = JSON.parse(localStorage.guestCart || "[]"); renderCart(); }
+})();
+</script>
+</body>
+</html>
+
+
