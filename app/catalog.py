@@ -16,13 +16,7 @@ def list_products():
     query = products.where(filter=FieldFilter("category", "==", category)) if category else products
     items = [d.to_dict() for d in query.stream()]
     if q:  # Firestore has no "contains"; fine for a small catalogue
-        items = [
-            p for p in items
-            if q in p.get("name_lower", "")
-            or q in p.get("author", "").lower()
-            or q in p.get("description", "").lower()
-            or q in p.get("category", "").lower()
-        ]
+        items = [p for p in items if q in p.get("name_lower", "")]
     return jsonify(count=len(items), items=items)
 
 

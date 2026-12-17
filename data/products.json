@@ -1,280 +1,82 @@
 [
-  {
-    "product_id": "b001",
-    "name": "Small Steps, Long Roads",
-    "category": "habits",
-    "price": 15,
-    "emoji": "📘",
-    "description": "Nisha Das"
-  },
-  {
-    "product_id": "b002",
-    "name": "The Ten-Minute Start",
-    "category": "habits",
-    "price": 12,
-    "emoji": "📘",
-    "description": "Rohit Menon"
-  },
-  {
-    "product_id": "b003",
-    "name": "Mornings That Work",
-    "category": "habits",
-    "price": 11.5,
-    "emoji": "📘",
-    "description": "Priya Kulkarni"
-  },
-  {
-    "product_id": "b004",
-    "name": "The Unhurried Mind",
-    "category": "mindset",
-    "price": 13.5,
-    "emoji": "📘",
-    "description": "Carl Weiss"
-  },
-  {
-    "product_id": "b005",
-    "name": "Begin Again Gently",
-    "category": "mindset",
-    "price": 12.5,
-    "emoji": "📘",
-    "description": "Farah Ali"
-  },
-  {
-    "product_id": "b006",
-    "name": "Quiet Confidence",
-    "category": "mindset",
-    "price": 14,
-    "emoji": "📘",
-    "description": "Lena Hart"
-  },
-  {
-    "product_id": "b007",
-    "name": "Your First Job, Well Done",
-    "category": "career",
-    "price": 16,
-    "emoji": "📘",
-    "description": "Arjun Sen"
-  },
-  {
-    "product_id": "b008",
-    "name": "Speak Up Simply",
-    "category": "career",
-    "price": 13,
-    "emoji": "📘",
-    "description": "Meera Rao"
-  },
-  {
-    "product_id": "b009",
-    "name": "Rupee by Rupee",
-    "category": "money",
-    "price": 10,
-    "emoji": "📘",
-    "description": "Sanjay Iyer"
-  },
-  {
-    "product_id": "b010",
-    "name": "The Calm Budget",
-    "category": "money",
-    "price": 12,
-    "emoji": "📘",
-    "description": "Tom Okafor"
-  },
-  {
-    "product_id": "b011",
-    "name": "Linux for the Curious",
-    "category": "linux",
-    "price": 18,
-    "emoji": "⌘",
-    "author": "Aditi Sharma",
-    "description": "Get comfortable at the command line, one command at a time."
-  },
-  {
-    "product_id": "b012",
-    "name": "The Linux Command Line",
-    "category": "linux",
-    "price": 22,
-    "emoji": "$_",
-    "author": "William Shotts",
-    "description": "A complete introduction to the Linux command line."
-  },
-  {
-    "product_id": "b013",
-    "name": "Shell Scripts Made Simple",
-    "category": "linux",
-    "price": 19,
-    "emoji": "#!",
-    "author": "Kara Benton",
-    "description": "Automate repetitive work with practical shell scripts."
-  },
-  {
-    "product_id": "b014",
-    "name": "Python, Step by Step",
-    "category": "python",
-    "price": 17,
-    "emoji": "Py",
-    "author": "Rohan Mehta",
-    "description": "Learn Python by building small, useful projects."
-  },
-  {
-    "product_id": "b015",
-    "name": "Automate the Boring Stuff",
-    "category": "python",
-    "price": 24,
-    "emoji": "⚙",
-    "author": "Al Sweigart",
-    "description": "Practical programming for total beginners."
-  },
-  {
-    "product_id": "b016",
-    "name": "Python Projects for Beginners",
-    "category": "python",
-    "price": 20,
-    "emoji": "{ }",
-    "author": "L. N. Harper",
-    "description": "Build confidence through hands-on Python projects."
-  },
-  {
-    "product_id": "b017",
-    "name": "Generative AI, Clearly",
-    "category": "generative-ai",
-    "price": 21,
-    "emoji": "✳",
-    "author": "Maya Krishnan",
-    "description": "Understand the ideas behind today’s generative AI tools."
-  },
-  {
-    "product_id": "b018",
-    "name": "The Everyday Prompt",
-    "category": "generative-ai",
-    "price": 16,
-    "emoji": "✧",
-    "author": "Noah Kim",
-    "description": "A practical guide to working creatively with AI."
-  },
-  {
-    "product_id": "b019",
-    "name": "Building with LLMs",
-    "category": "generative-ai",
-    "price": 27,
-    "emoji": "AI",
-    "author": "S. Patel & J. Wong",
-    "description": "From first prompt to a useful AI-powered application."
-  },
-  {
-    "product_id": "b020",
-    "name": "Designing Data-Intensive Apps",
-    "category": "technology",
-    "price": 29,
-    "emoji": "◈",
-    "author": "Martin Kleppmann",
-    "description": "The big ideas behind reliable, scalable systems."
-  },
-  {
-    "product_id": "b021",
-    "name": "The Pragmatic Programmer",
-    "category": "technology",
-    "price": 25,
-    "emoji": "</>",
-    "author": "David Thomas & Andrew Hunt",
-    "description": "A timeless guide to becoming a better programmer."
-  },
-  {
-    "product_id": "b022",
-    "name": "Clean Code",
-    "category": "technology",
-    "price": 24,
-    "emoji": "{ }",
-    "author": "Robert C. Martin",
-    "description": "Write code that is clear, considered, and maintainable."
-  },
-  {
-    "product_id": "b023",
-    "name": "Atomic Habits",
-    "category": "habits",
-    "price": 18,
-    "emoji": "✦",
-    "author": "James Clear",
-    "description": "Tiny changes, remarkable results."
-  },
-  {
-    "product_id": "b024",
-    "name": "The Confidence Code",
-    "category": "confidence",
-    "price": 17,
-    "emoji": "✹",
-    "author": "Katty Kay & Claire Shipman",
-    "description": "A thoughtful look at the science and art of self-assurance."
-  },
-  {
-    "product_id": "b025",
-    "name": "Deep Work",
-    "category": "career",
-    "price": 16,
-    "emoji": "◉",
-    "author": "Cal Newport",
-    "description": "Rules for focused success in a distracted world."
-  },
-  {
-    "product_id": "b026",
-    "name": "I Will Teach You to Be Rich",
-    "category": "money",
-    "price": 19,
-    "emoji": "$",
-    "author": "Ramit Sethi",
-    "description": "A practical guide to getting your money right."
-  },
-  {
-    "product_id": "b027",
-    "name": "Learning JavaScript",
-    "category": "technology",
-    "price": 23,
-    "emoji": "JS",
-    "author": "Ethan Brown",
-    "description": "A hands-on guide to modern JavaScript."
-  },
-  {
-    "product_id": "b028",
-    "name": "The Creative Act",
-    "category": "creativity",
-    "price": 20,
-    "emoji": "✺",
-    "author": "Rick Rubin",
-    "description": "A way of being, making, and noticing."
-  },
-  {
-    "product_id": "b029",
-    "name": "Steal Like an Artist",
-    "category": "creativity",
-    "price": 14,
-    "emoji": "✎",
-    "author": "Austin Kleon",
-    "description": "Ten things nobody told you about being creative."
-  },
-  {
-    "product_id": "b030",
-    "name": "Make Time",
-    "category": "habits",
-    "price": 17,
-    "emoji": "◷",
-    "author": "Jake Knapp & John Zeratsky",
-    "description": "How to focus on what matters every day."
-  },
-  {
-    "product_id": "b031",
-    "name": "Journey to FDE",
-    "category": "technology",
-    "price": 20,
-    "emoji": "↗",
-    "author": "Veerababu Narni",
-    "description": "A practical journey into forward-deployed engineering."
-  },
-  {
-    "product_id": "b032",
-    "name": "Master Multicloud Using AI",
-    "category": "generative-ai",
-    "price": 24,
-    "emoji": "☁",
-    "author": "Veerababu Narni",
-    "description": "Explore AI-powered approaches to working across multicloud environments."
-  }
+ {
+  "product_id": "b001",
+  "name": "Small Steps, Long Roads",
+  "category": "habits",
+  "price": 15,
+  "emoji": "📘",
+  "description": "Nisha Das"
+ },
+ {
+  "product_id": "b002",
+  "name": "The Ten-Minute Start",
+  "category": "habits",
+  "price": 12,
+  "emoji": "📘",
+  "description": "Rohit Menon"
+ },
+ {
+  "product_id": "b003",
+  "name": "Mornings That Work",
+  "category": "habits",
+  "price": 11.5,
+  "emoji": "📘",
+  "description": "Priya Kulkarni"
+ },
+ {
+  "product_id": "b004",
+  "name": "The Unhurried Mind",
+  "category": "mindset",
+  "price": 13.5,
+  "emoji": "📘",
+  "description": "Carl Weiss"
+ },
+ {
+  "product_id": "b005",
+  "name": "Begin Again Gently",
+  "category": "mindset",
+  "price": 12.5,
+  "emoji": "📘",
+  "description": "Farah Ali"
+ },
+ {
+  "product_id": "b006",
+  "name": "Quiet Confidence",
+  "category": "mindset",
+  "price": 14,
+  "emoji": "📘",
+  "description": "Lena Hart"
+ },
+ {
+  "product_id": "b007",
+  "name": "Your First Job, Well Done",
+  "category": "career",
+  "price": 16,
+  "emoji": "📘",
+  "description": "Arjun Sen"
+ },
+ {
+  "product_id": "b008",
+  "name": "Speak Up Simply",
+  "category": "career",
+  "price": 13,
+  "emoji": "📘",
+  "description": "Meera Rao"
+ },
+ {
+  "product_id": "b009",
+  "name": "Rupee by Rupee",
+  "category": "money",
+  "price": 10,
+  "emoji": "📘",
+  "description": "Sanjay Iyer"
+ },
+ {
+  "product_id": "b010",
+  "name": "The Calm Budget",
+  "category": "money",
+  "price": 12,
+  "emoji": "📘",
+  "description": "Tom Okafor"
+ }
 ]
