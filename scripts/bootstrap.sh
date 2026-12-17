@@ -13,7 +13,7 @@
 #   6. pushes the code, which starts Infra (infra.yml) and then Deploy (deploy.yml)
 set -euo pipefail
 cd "$(dirname "$0")/.."
-REPO=${1:?usage: bash scripts/bootstrap.sh <github-user/repo>}
+REPO=${1:-manojkumarsahoo-dev/serverless-ecommerce-gcp-sandbox}
 REGION=${REGION:-us-central1}
 SA_NAME=github-actions-deployer
 AR_REPO=mastermind
