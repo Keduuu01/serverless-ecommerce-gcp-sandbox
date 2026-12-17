@@ -33,6 +33,7 @@ gcloud services enable \
   artifactregistry.googleapis.com identitytoolkit.googleapis.com securetoken.googleapis.com \
   apikeys.googleapis.com monitoring.googleapis.com logging.googleapis.com \
   apigateway.googleapis.com servicemanagement.googleapis.com servicecontrol.googleapis.com \
+  firebase.googleapis.com \
   storage.googleapis.com --project "$PROJECT_ID"
 
 # 3. Terraform state bucket and image repository (they must outlive the Terraform stack)
