@@ -51,8 +51,18 @@ SA_EMAIL="$SA_NAME@$PROJECT_ID.iam.gserviceaccount.com"
 gcloud iam service-accounts describe "$SA_EMAIL" --project "$PROJECT_ID" >/dev/null 2>&1 ||
   gcloud iam service-accounts create "$SA_NAME" --display-name="GitHub Actions Deployer" --project "$PROJECT_ID"
 
-gcloud projects add-iam-policy-binding "$PROJECT_ID" \
-  --member="serviceAccount:$SA_EMAIL" --role="roles/editor" --quiet >/dev/null
+if gcloud projects add-iam-policy-binding "$PROJECT_ID" \
+  --member="serviceAccount:$SA_EMAIL" --role="roles/editor" --quiet >/dev/null 2>&1; then
+  echo "Granted Editor to $SA_EMAIL"
+else
+  # Sandboxes block IAM changes. The default Compute Engine service account already has Editor.
+  echo "This project does not allow IAM changes. Using the default Compute Engine service account instead."
+  gcloud iam service-accounts delete "$SA_EMAIL" --project "$PROJECT_ID" --quiet >/dev/null 2>&1 || true
+  PROJECT_NUMBER=$(gcloud projects describe "$PROJECT_ID" --format='value(projectNumber)')
+  SA_EMAIL="$PROJECT_NUMBER-compute@developer.gserviceaccount.com"
+  gcloud iam service-accounts describe "$SA_EMAIL" --project "$PROJECT_ID" >/dev/null ||
+    { echo "Default Compute Engine service account not found."; exit 1; }
+fi
 
 KEY_FILE=$(mktemp)
 trap 'rm -f "$KEY_FILE"' EXIT

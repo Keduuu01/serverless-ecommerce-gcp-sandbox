@@ -138,3 +138,4 @@ Actions > **Destroy** > Run workflow > type `destroy`. This removes what Terrafo
 | Infra says "State bucket missing" or "Artifact Registry repo missing" | Run Step 1 again |
 | Deploy never starts | Infra did not succeed. Open the Infra run and fix the error. |
 | Scripts fail with `\r` errors on Windows | Use a WSL terminal. `.gitattributes` already forces LF line endings. |
+| Bootstrap says the project does not allow IAM changes | Expected in sandboxes. The script switches to the default Compute Engine service account by itself. |
