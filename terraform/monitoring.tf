@@ -1,6 +1,6 @@
 # Cloud Monitoring replaces CloudWatch + SNS
 resource "google_monitoring_notification_channel" "email" {
-  display_name = "Mastermind Books alerts"
+  display_name = "MindForge Books alerts"
   type         = "email"
   labels       = { email_address = var.alarm_email }
 }
@@ -22,7 +22,7 @@ locals {
 
 resource "google_monitoring_alert_policy" "a" {
   for_each              = local.alerts
-  display_name          = "Mastermind Books - ${each.key}"
+  display_name          = "MindForge Books - ${each.key}"
   combiner              = "OR"
   notification_channels = [google_monitoring_notification_channel.email.id]
   conditions {
@@ -42,7 +42,7 @@ resource "google_monitoring_alert_policy" "a" {
 
 resource "google_monitoring_dashboard" "main" {
   dashboard_json = jsonencode({
-    displayName = "Mastermind Books"
+    displayName = "MindForge Books"
     gridLayout = {
       columns = "2"
       widgets = [for title, a in local.alerts : {

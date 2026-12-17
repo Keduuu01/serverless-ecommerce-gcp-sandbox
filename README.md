@@ -1,4 +1,4 @@
-# Mastermind Books: serverless store on GCP (Pluralsight sandbox)
+# MindForge Books: serverless store on GCP (Pluralsight sandbox)
 
 ## Architecture
 ```mermaid
