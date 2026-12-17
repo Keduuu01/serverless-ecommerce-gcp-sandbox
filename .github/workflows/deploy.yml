@@ -6,7 +6,7 @@ on:
   workflow_run:
     workflows: [Infra]
     types: [completed]
-    branches: [main]
+    branches: [main,dev]
 concurrency:
   group: deploy
   cancel-in-progress: false
