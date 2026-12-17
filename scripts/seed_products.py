@@ -1,5 +1,5 @@
 """Seed Firestore from data/products.json.
-Usage: PROJECT_ID=<id> FIRESTORE_DB=<db> python scripts/seed_products.py
+Run by deploy.yml. Locally: PROJECT_ID=<id> FIRESTORE_DB=mastermind python scripts/seed_products.py
 """
 import json
 import os

@@ -6,6 +6,15 @@ resource "google_cloud_run_v2_service" "app" {
   ingress             = "INGRESS_TRAFFIC_ALL" # still private: callers need IAM auth
   deletion_protection = false
 
+  # deploy.yml owns the image; Terraform must not roll it back
+  lifecycle {
+    ignore_changes = [
+      template[0].containers[0].image,
+      client,
+      client_version,
+    ]
+  }
+
   template {
     execution_environment = "EXECUTION_ENVIRONMENT_GEN2" # needed for bucket mounts
 

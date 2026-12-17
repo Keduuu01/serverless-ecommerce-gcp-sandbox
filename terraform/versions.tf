@@ -1,6 +1,6 @@
 terraform {
   required_version = ">= 1.5.0"
-  backend "gcs" {} # bucket name is passed by scripts/deploy.sh
+  backend "gcs" {} # bucket name is passed by infra.yml (-backend-config)
   required_providers {
     google = { source = "hashicorp/google", version = "~> 6.20" }
     google-beta = { source = "hashicorp/google-beta", version = "~> 6.20" }

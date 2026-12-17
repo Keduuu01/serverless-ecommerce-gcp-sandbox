@@ -7,7 +7,11 @@ variable "region" {
     error_message = "The Pluralsight GCP sandbox does not allow this region."
   }
 }
-variable "image" { type = string } # built by the workflow
+variable "image" {
+  type        = string
+  description = "Only used when the service is first created. deploy.yml rolls out the real image afterwards."
+  default     = "us-docker.pkg.dev/cloudrun/container/hello"
+}
 variable "enable_api_gateway" {
   type    = bool
   default = false
