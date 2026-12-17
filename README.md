@@ -3,7 +3,7 @@
 ## Architecture
 ```mermaid
 flowchart LR
-  U[Customer] --> GW[API Gateway, optional] --> R[Cloud Run: mastermind]
+  U[Customer] --> GW[API Gateway, optional] --> R[Cloud Run: mindforge]
   U -. login .-> IDP[Identity Platform]
   GCS[(Private frontend bucket)] --> R
   R --> FS[(Firestore: products, carts, orders)]
@@ -52,7 +52,7 @@ bash scripts/bootstrap.sh <github-user>/<repo-name>
 Example:
 
 ```bash
-bash scripts/bootstrap.sh ravi/serverless-ecommerce-gcp
+bash scripts/bootstrap.sh your-github-user/mindforge-books
 ```
 
 You can also press **Ctrl+Shift+B** (the default build task) and type the repo name when asked.
@@ -70,7 +70,7 @@ What you will be asked, in order:
 What the script does for you:
 1. Creates a private GitHub repository
 2. Enables the Google Cloud APIs
-3. Creates the Terraform state bucket (`<project>-tfstate`), the Artifact Registry repository (`mastermind`) and the Firestore database (`mastermind`)
+3. Creates the Terraform state bucket (`<project>-tfstate`), the Artifact Registry repository (`mindforge`) and the Firestore database (`mindforge`)
 4. Creates the `github-actions-deployer` service account and key
 5. Saves everything as GitHub secrets and variables (and sets `BOOTSTRAP_DONE`)
 6. Commits and pushes the code, which starts Step 2
@@ -111,7 +111,7 @@ Wait for the green check on the **Deploy** run. Its summary shows the image and 
 
 **Private access (no gateway):** run this in the VS Code terminal and open http://localhost:8080:
 ```bash
-gcloud run services proxy mastermind --region us-central1 --port 8080
+gcloud run services proxy mindforge --region us-central1 --port 8080
 ```
 
 ---

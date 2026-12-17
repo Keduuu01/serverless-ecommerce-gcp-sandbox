@@ -44,7 +44,7 @@ jobs:
         run: |
           terraform -chdir=terraform init -input=false -reconfigure \
             -backend-config="bucket=${{ secrets.GCP_PROJECT_ID }}-tfstate" \
-            -backend-config="prefix=mastermind"
+            -backend-config="prefix=mindforge"
 
       - name: Terraform destroy
         run: terraform -chdir=terraform destroy -input=false -auto-approve
