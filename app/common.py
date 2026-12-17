@@ -1,6 +1,4 @@
-"""Shared helpers: Identity Platform auth and Pub/Sub push decoding."""
-import base64
-import json
+"""Shared helpers: Identity Platform auth."""
 import os
 from functools import wraps
 
@@ -12,8 +10,8 @@ _http = google_requests.Request()
 
 
 def bearer():
-    header = request.headers.get("Authorization", "")
-    return header[7:] if header.startswith("Bearer ") else ""
+    # Own header: the Cloud Run proxy uses Authorization for its own token
+    return request.headers.get("X-User-Token", "")
 
 
 def login_required(fn):
@@ -34,9 +32,3 @@ def login_required(fn):
         return fn(*args, **kwargs)
 
     return wrapper
-
-
-def pubsub_message():
-    """Return (message_id, payload) from a Pub/Sub push request."""
-    msg = request.get_json()["message"]
-    return msg["messageId"], json.loads(base64.b64decode(msg["data"]))

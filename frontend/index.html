@@ -118,7 +118,7 @@ async function refreshToken() {
 
 async function api(path, opts = {}, retry = true) {
   const headers = { ...(opts.headers || {}) };
-  if (localStorage.idToken) headers.Authorization = "Bearer " + localStorage.idToken;
+  if (localStorage.idToken) headers["X-User-Token"] = localStorage.idToken;
   const r = await fetch("/api" + path, { ...opts, headers });
   if (r.status === 401 && user) {
     if (retry && await refreshToken()) return api(path, opts, false);

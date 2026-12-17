@@ -12,20 +12,10 @@ locals {
       aligner   = "ALIGN_DELTA"
       threshold = 4
     }
-    "High traffic on load balancer" = {
-      filter    = "resource.type=\"https_lb_rule\" AND metric.type=\"loadbalancing.googleapis.com/https/request_count\""
+    "High load on the store" = {
+      filter    = "resource.type=\"cloud_run_revision\" AND metric.type=\"run.googleapis.com/request_count\""
       aligner   = "ALIGN_DELTA"
-      threshold = 1000
-    }
-    "Orders DLQ not empty" = {
-      filter    = "resource.type=\"pubsub_subscription\" AND resource.labels.subscription_id=\"mastermind-orders-dlq\" AND metric.type=\"pubsub.googleapis.com/subscription/num_undelivered_messages\""
-      aligner   = "ALIGN_MAX"
-      threshold = 0
-    }
-    "Cloud SQL CPU high" = {
-      filter    = "resource.type=\"cloudsql_database\" AND metric.type=\"cloudsql.googleapis.com/database/cpu/utilization\""
-      aligner   = "ALIGN_MEAN"
-      threshold = 0.8
+      threshold = 500
     }
   }
 }

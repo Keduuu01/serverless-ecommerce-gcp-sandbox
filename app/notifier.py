@@ -1,4 +1,4 @@
-"""Order-confirmation email over SMTP (Pub/Sub push). Use port 587 or 465; GCP blocks 25."""
+"""Order-confirmation email over SMTP (Pub/Sub pull). Use port 587 or 465; GCP blocks 25."""
 import os
 import smtplib
 import ssl
@@ -6,17 +6,13 @@ from email.message import EmailMessage
 from email.utils import formataddr
 from html import escape
 
-from flask import Flask
-
-from common import pubsub_message
 
 SMTP_HOST = os.environ["SMTP_HOST"]
 SMTP_PORT = int(os.environ.get("SMTP_PORT", "587"))
 SMTP_USERNAME = os.environ["SMTP_USERNAME"]
 FROM_EMAIL = os.environ["FROM_EMAIL"]
 FROM_NAME = os.environ.get("FROM_NAME", "Mastermind Books")
-SMTP_PASSWORD = os.environ["SMTP_PASSWORD"]  # injected from Secret Manager
-app = Flask(__name__)
+SMTP_PASSWORD = os.environ["SMTP_PASSWORD"]
 
 
 def build_message(to, d):
@@ -59,18 +55,13 @@ def send(msg):
         server.send_message(msg)
 
 
-@app.post("/pubsub")
-def handler():
-    # Caller is authenticated by Cloud Run IAM (push service account only)
-    _, d = pubsub_message()
+def notify(d):
     to = d.get("email")
     if not to:
         print("No email on event, skipping")
-        return "", 204
+        return
     try:
         send(build_message(to, d))
         print(f"Confirmation sent to {to}")
     except (smtplib.SMTPException, OSError) as e:
-        # Log and acknowledge, do not retry forever
         print(f"SMTP send failed for {to}: {type(e).__name__}: {e}")
-    return "", 204

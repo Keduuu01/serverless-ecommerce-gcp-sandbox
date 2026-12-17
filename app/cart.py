@@ -3,12 +3,12 @@ import json
 import os
 from datetime import datetime, timedelta, timezone
 
-from flask import Flask, g, jsonify, request
+from flask import Blueprint, g, jsonify, request
 from google.cloud import firestore, pubsub_v1
 
 from common import login_required
 
-app = Flask(__name__)
+bp = Blueprint("cart", __name__)
 db = firestore.Client(database=os.environ["FIRESTORE_DB"])
 publisher = pubsub_v1.PublisherClient()
 TOPIC = os.environ["CHECKOUT_TOPIC"]
@@ -22,13 +22,13 @@ def stored_items():
     return (cart_ref().get().to_dict() or {}).get("items", [])
 
 
-@app.get("/api/cart")
+@bp.get("/api/cart")
 @login_required
 def get_cart():
     return jsonify(items=stored_items())
 
 
-@app.put("/api/cart")
+@bp.put("/api/cart")
 @login_required
 def put_cart():
     items = (request.get_json(force=True, silent=True) or {}).get("items", [])
@@ -36,7 +36,7 @@ def put_cart():
     return jsonify(items=items)
 
 
-@app.post("/api/cart/checkout")
+@bp.post("/api/cart/checkout")
 @login_required
 def checkout():
     items = []

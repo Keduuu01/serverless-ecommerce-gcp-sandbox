@@ -1,59 +1,69 @@
-# Mastermind Books on GCP
+# Mastermind Books: serverless store on GCP (Pluralsight sandbox)
 
-Serverless e-commerce with Terraform + GitHub Actions, ported from the AWS version.
-
+## Architecture
 ```mermaid
 flowchart LR
-  U[Users] --> LB[HTTPS Load Balancer]
-  LB -->|default, CDN| GCS[(Cloud Storage)]
-  LB -->|/api/*, Cloud Armor| CAT[Run: catalog]
-  LB --> CART[Run: cart]
-  LB --> ORD[Run: orders]
-  CAT --> FS[(Firestore)]
-  CART --> FS
-  CART --> PS[Pub/Sub checkout]
-  PS --> ORD --> SQL[(Cloud SQL MySQL)]
-  PS --> N[Run: notifier] --> SMTP[SMTP email]
-  PS -. after 5 failures .-> DLQ[Dead-letter topic]
+  U[Customer] --> GW[API Gateway, optional] --> R[Cloud Run: mastermind]
   U -. login .-> IDP[Identity Platform]
+  GCS[(Private frontend bucket)] --> R
+  R --> FS[(Firestore: products, carts, orders)]
+  R --> PS[Pub/Sub checkout] --> R
+  R --> SMTP[SMTP email]
+  R -.-> MON[Cloud Monitoring] --> ADMIN[Admin email]
 ```
+The application adds no IAM role assignments. It runs as the default compute service account.
 
-| AWS | GCP |
+## Folders
+| Path | Contents |
 |---|---|
-| CloudFront + S3 | External HTTPS LB + Cloud CDN + Cloud Storage |
-| WAF | Cloud Armor (API backends: SQLi, XSS, 1000 req/5 min/IP) |
-| API Gateway | LB path routing; each service verifies the login token |
-| Lambda | Cloud Run (one image, 4 services) |
-| DynamoDB | Firestore |
-| Cognito | Identity Platform (email link verification, not a 6-digit code) |
-| EventBridge + SQS + DLQ | Pub/Sub |
-| RDS MySQL + Proxy | Cloud SQL MySQL with the Cloud Run connector |
-| Secrets Manager / SSM | Secret Manager |
-| CloudWatch + SNS | Cloud Monitoring |
-| IAM keys | Workload Identity Federation (no keys) |
+| `app/` | Python service (website, APIs, order consumer) |
+| `frontend/` | Web page, copied to the frontend bucket |
+| `terraform/` | All infrastructure; state is kept in `<project-id>-tfstate` |
+| `setup.sh` | One-time setup from VS Code |
+| `scripts/` | `deploy.sh`, `destroy.sh`, `setup-runner.sh`, product seeding |
+| `data/` | Product list |
+| `.github/workflows/` | Deploy and Destroy workflows |
 
-## Cost
-Roughly US$35/month if left running (mostly the load balancer, Cloud Armor and Cloud SQL). Check the pricing calculator and run **Destroy** after use.
+## Deploy with GitHub Actions (from VS Code)
+Open the folder in VS Code. On Windows, use a WSL terminal. Install `git`,
+[GitHub CLI](https://cli.github.com) and the Google Cloud CLI, then sign in:
+```bash
+gh auth login -s workflow
+gcloud auth login          # sandbox account
+```
+If Git has no identity yet, set `git config --global user.name` and `user.email`. Then:
+```bash
+bash setup.sh <github-user>/<repo>
+```
+It asks for the project ID, alert email and Gmail App Password, then creates the private
+repository, secrets and runner VM, pushes the code and starts **Deploy**. Docker and Terraform
+are installed on the VM, so you don't need them on your computer.
 
-## Deploy
-1. Create a GCP project with billing enabled and an empty GitHub repo.
-2. In Cloud Shell, upload this folder and run:
-   `bash scripts/bootstrap.sh <project-id> <github-user>/<repo>`
-3. Add GitHub secrets: the four printed by the script, plus `ALARM_EMAIL`, `SMTP_HOST`, `SMTP_PORT` (587 or 465), `SMTP_USERNAME`, `SMTP_PASSWORD`, `SMTP_FROM_EMAIL`. For Gmail use an App Password.
-4. Push to `main`. The site URL is in the workflow run summary.
-5. Wait for the certificate to become ACTIVE (often 15-60 minutes):
-   `gcloud compute ssl-certificates list`
-6. Sign up, click the email link (check spam), log in, add to cart, check out.
+Later, `git push` to `main` redeploys. The public URL, if enabled, is at the end of the Deploy log.
 
-To use your own domain, add `TF_VAR_domain` to the workflow env and point an A record at the `lb_ip` output.
+Without API Gateway, run `gcloud run services proxy mastermind --region us-central1 --port 8080`
+and open http://localhost:8080. Never make the repository public while the runner exists.
 
-To change region, edit `REGION` and `TF_VAR_region` in all three workflows and run bootstrap with `REGION=...`.
+## Deploy without GitHub Actions
+In Cloud Shell or on your laptop, export `ALARM_EMAIL`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USERNAME`, `SMTP_PASSWORD` and `SMTP_FROM_EMAIL` and run `bash scripts/deploy.sh`.
+
+## Destroy
+Actions > Destroy > Run workflow, type `destroy`. Then delete the VM:
+`gcloud compute instances delete github-runner --zone=us-central1-a`.
+The state bucket and image repository remain until the sandbox ends.
+
+## New sandbox session
+Run `gcloud auth login` with the new account, delete the old offline runner in GitHub
+(Settings > Actions > Runners), then run `bash setup.sh <github-user>/<repo>` again.
 
 ## Troubleshooting
-| Symptom | Fix |
+| Problem | Check |
 |---|---|
-| Identity Platform "already enabled" | `terraform import google_identity_platform_config.main projects/<project-id>` |
-| `allUsers` or `invoker_iam_disabled` rejected | An organisation policy blocks public access; use a personal project |
-| SSL error right after deploy | Certificate still provisioning |
-| No email | Cloud Run logs of `mastermind-notifier` |
-| Orders missing | Logs of `mastermind-orders`, then the `mastermind-orders-dlq` subscription |
+| Permission denied | Stop and read which permission is named. The default service account needs Editor |
+| Workflow stays queued | The runner is offline: `sudo ./svc.sh status` |
+| Identity Platform already enabled | `terraform import google_identity_platform_config.main projects/<project-id>` |
+| No email | Cloud Run logs of `mastermind`; use a Gmail App Password |
+| Page shows Not Found | `frontend/index.html` must be in the frontend bucket |
+
+## Sandbox limits
+https://help.pluralsight.com/hc/en-us/articles/24393018682388-GCP-cloud-sandbox

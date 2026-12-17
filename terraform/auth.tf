@@ -9,7 +9,7 @@ resource "google_identity_platform_config" "main" {
 }
 
 resource "google_apikeys_key" "web" {
-  name         = "${local.name}-web-${random_id.db.hex}"
+  name         = "${local.name}-web-${random_id.suffix.hex}"
   display_name = "Mastermind Books web"
   restrictions {
     api_targets { service = "identitytoolkit.googleapis.com" }

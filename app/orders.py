@@ -1,85 +1,45 @@
-"""Orders: Pub/Sub push writes to Cloud SQL MySQL; GET /api/orders reads them."""
-import json
+"""Orders in Firestore: written by the Pub/Sub consumer, read by GET /api/orders."""
 import os
+from datetime import datetime, timezone
 
-import pymysql
-from flask import Flask, g, jsonify
-from google.oauth2 import id_token
+from flask import Blueprint, g, jsonify
+from google.api_core.exceptions import AlreadyExists
+from google.cloud import firestore
+from google.cloud.firestore_v1.base_query import FieldFilter
 
-from common import _http, bearer, login_required, pubsub_message
+from common import login_required
 
-app = Flask(__name__)
-
-SCHEMA = """
-CREATE TABLE IF NOT EXISTS orders (
-  id BIGINT AUTO_INCREMENT PRIMARY KEY,
-  event_id VARCHAR(64) NOT NULL UNIQUE,
-  user_id VARCHAR(128) NOT NULL,
-  total DECIMAL(10,2) NOT NULL,
-  status VARCHAR(20) NOT NULL DEFAULT 'PLACED',
-  items JSON NOT NULL,
-  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-  INDEX idx_user (user_id)
-)
-"""
+bp = Blueprint("orders", __name__)
+orders = firestore.Client(database=os.environ["FIRESTORE_DB"]).collection("orders")
 
 
-def connect():
-    conn = pymysql.connect(
-        unix_socket=f"/cloudsql/{os.environ['INSTANCE_CONNECTION_NAME']}",
-        user=os.environ["DB_USER"],
-        password=os.environ["DB_PASSWORD"],
-        database=os.environ["DB_NAME"],
-        connect_timeout=5,
-        autocommit=True,
-        cursorclass=pymysql.cursors.DictCursor,
-    )
-    with conn.cursor() as cur:
-        cur.execute(SCHEMA)
-    return conn
-
-
-@app.post("/pubsub")
-def consume():
-    # Only the Pub/Sub push service account may call this
+def save_order(event_id, d):
+    """Return False if this event was already saved (Pub/Sub can redeliver)."""
     try:
-        claims = id_token.verify_oauth2_token(bearer(), _http, audience="orders-push")
-        if claims.get("email") != os.environ["PUSH_SA"] or not claims.get("email_verified"):
-            raise ValueError("wrong caller")
-    except Exception:
-        return "forbidden", 403
-
-    event_id, d = pubsub_message()
-    conn = connect()
-    try:
-        with conn.cursor() as cur:
-            # UNIQUE event_id makes redelivery harmless
-            cur.execute(
-                "INSERT INTO orders (event_id, user_id, total, items) VALUES (%s, %s, %s, %s) "
-                "ON DUPLICATE KEY UPDATE event_id = event_id",
-                (event_id, d["userId"], d["total"], json.dumps(d["items"])),
-            )
-    finally:
-        conn.close()
-    return "", 204
+        orders.document(event_id).create(
+            {
+                "user_id": d["userId"],
+                "items": d["items"],
+                "total": d["total"],
+                "status": "PLACED",
+                "created_at": datetime.now(timezone.utc),
+            }
+        )
+    except AlreadyExists:
+        return False
+    return True
 
 
-@app.get("/api/orders")
+@bp.get("/api/orders")
 @login_required
 def list_orders():
-    conn = connect()
-    try:
-        with conn.cursor() as cur:
-            cur.execute(
-                "SELECT id, total, status, items, created_at FROM orders "
-                "WHERE user_id=%s ORDER BY id DESC LIMIT 50",
-                (g.user_id,),
-            )
-            rows = cur.fetchall()
-    finally:
-        conn.close()
-    for r in rows:
-        r["items"] = json.loads(r["items"]) if isinstance(r["items"], str) else r["items"]
-        r["total"] = float(r["total"])
-        r["created_at"] = str(r["created_at"])
+    query = orders.where(filter=FieldFilter("user_id", "==", g.user_id))
+    # Sorted here so that no composite index is needed
+    docs = sorted(query.stream(), key=lambda d: d.to_dict()["created_at"], reverse=True)[:50]
+    rows = []
+    for doc in docs:
+        r = doc.to_dict()
+        r["id"] = doc.id
+        r["created_at"] = r["created_at"].strftime("%Y-%m-%d %H:%M:%S")
+        rows.append(r)
     return jsonify(user_id=g.user_id, orders=rows)
