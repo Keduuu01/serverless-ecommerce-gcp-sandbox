@@ -12,11 +12,129 @@ flowchart LR
   R -.-> MON[Cloud Monitoring] --> ADMIN[Admin email]
 ```
 
-## Run order (each step needs the one before it)
-1. **Bootstrap (required, VS Code terminal)**: `bash scripts/bootstrap.sh <user/repo>` or the default build task (Ctrl+Shift+B). Creates the repo, enables APIs, creates the state bucket, image repository and service account, stores secrets/variables, then pushes.
-2. **Infra (GitHub Actions, `infra.yml`)**: Terraform apply. Starts from the push, and fails with a clear error if bootstrap was not done.
-3. **Deploy (GitHub Actions, `deploy.yml`)**: starts only after Infra succeeds. Builds the image, updates Cloud Run, uploads `frontend/`, seeds Firestore.
+## How it works
+| Step | Where it runs | What it does |
+|---|---|---|
+| 1. Bootstrap | **VS Code terminal** (`scripts/bootstrap.sh`) | One-time setup of GCP and GitHub, then pushes the code |
+| 2. Infra | **GitHub Actions** (`infra.yml`) | Terraform creates the cloud resources |
+| 3. Deploy | **GitHub Actions** (`deploy.yml`) | Builds the app, releases it, uploads the frontend, loads the products |
 
-To redeploy later, push to `main` or re-run Infra; Deploy follows. `destroy.yml` is manual (type `destroy`).
+The steps must be done in this order. Infra refuses to run if Step 1 was not done, and Deploy starts by itself only after Infra succeeds.
 
-Prerequisites for bootstrap: `git`, `gh` and `gcloud`, with `gh auth login` and `gcloud auth login` done.
+---
+
+## Before you start (one time on your computer)
+
+1. Open VS Code on Windows, Linux or macOS. On Windows use a **WSL** terminal: Terminal > New Terminal, then pick "Ubuntu (WSL)".
+2. Install these tools: `git`, [GitHub CLI `gh`](https://cli.github.com/) and [Google Cloud CLI `gcloud`](https://cloud.google.com/sdk/docs/install).
+3. Log in to both. Run each command in the VS Code terminal:
+   ```bash
+   gh auth login
+   gcloud auth login
+   ```
+4. Have these ready, because Step 1 asks for them:
+   - Your Pluralsight sandbox **project ID**
+   - An **email** for alerts
+   - A **Gmail address** and a Gmail **App Password** (Google Account > Security > 2-Step Verification > App passwords)
+   - Your answer to "public URL with API Gateway?" (`y` or `n`)
+5. Open this project folder in VS Code: File > Open Folder.
+
+---
+
+## Step 1: Bootstrap (VS Code terminal)
+
+In the VS Code terminal, from the project folder, run:
+
+```bash
+bash scripts/bootstrap.sh <github-user>/<repo-name>
+```
+
+Example:
+
+```bash
+bash scripts/bootstrap.sh ravi/serverless-ecommerce-gcp
+```
+
+You can also press **Ctrl+Shift+B** (the default build task) and type the repo name when asked.
+
+What you will be asked, in order:
+
+| Prompt | Enter |
+|---|---|
+| Sandbox project ID | your Pluralsight GCP project ID |
+| Alert email | the email that receives monitoring alerts |
+| Gmail address for sending mail | the Gmail that sends order emails |
+| Gmail App Password | the app password (typing is hidden) |
+| Create a public URL with API Gateway? (y/N) | `y` for a public URL, `n` for private access only |
+
+What the script does for you:
+1. Creates a private GitHub repository
+2. Enables the Google Cloud APIs
+3. Creates the Terraform state bucket (`<project>-tfstate`) and the Artifact Registry repository (`mastermind`)
+4. Creates the `github-actions-deployer` service account and key
+5. Saves everything as GitHub secrets and variables (and sets `BOOTSTRAP_DONE`)
+6. Commits and pushes the code, which starts Step 2
+
+When it prints `Bootstrap done`, go to Step 2. Do not run Step 1 again unless something in it failed.
+
+---
+
+## Step 2: Infra (GitHub Actions, automatic)
+
+Nothing to run. The push from Step 1 starts the **Infra** workflow.
+
+1. Open `https://github.com/<github-user>/<repo-name>/actions`
+2. Click the **Infra** run and wait for the green check.
+3. Open the run summary to see the Cloud Run service, the frontend bucket and, if you chose API Gateway, the public URL.
+
+If it fails with "Bootstrap has not been run", go back to Step 1.
+
+To run Infra again: Actions > Infra > **Run workflow**.
+
+---
+
+## Step 3: Deploy (GitHub Actions, automatic)
+
+Nothing to run. When Infra succeeds, the **Deploy** workflow starts by itself and:
+1. Builds the Docker image from `app/` and pushes it to Artifact Registry
+2. Updates the Cloud Run service to the new image
+3. Uploads `frontend/` to the bucket
+4. Loads `data/products.json` into Firestore
+
+Wait for the green check on the **Deploy** run. Its summary shows the image and the access command.
+
+---
+
+## Open the store
+
+**With API Gateway:** use the Public URL from the Infra run summary.
+
+**Private access (no gateway):** run this in the VS Code terminal and open http://localhost:8080:
+```bash
+gcloud run services proxy mastermind --region us-central1 --port 8080
+```
+
+---
+
+## Change something later
+
+| You changed | What to do |
+|---|---|
+| App code, frontend or products (`app/`, `frontend/`, `data/`) | `git add .`, `git commit -m "message"`, `git push`. Infra runs (nothing to change), then Deploy releases it. |
+| Terraform (`terraform/`) | Same: commit and push. |
+| A secret such as the Gmail App Password | Update it in GitHub: Settings > Secrets and variables > Actions, then re-run **Infra**. |
+
+## Remove everything
+
+Actions > **Destroy** > Run workflow > type `destroy`. This removes what Terraform created. The state bucket, the image repository and the service account from Step 1 stay.
+
+## Troubleshooting
+
+| Problem | Fix |
+|---|---|
+| `Install git/gh/gcloud first` | Install the missing tool, then run Step 1 again |
+| `gh auth status` fails | Run `gh auth login` |
+| Infra says "Bootstrap has not been run" | Run Step 1 |
+| Infra says "State bucket missing" or "Artifact Registry repo missing" | Run Step 1 again |
+| Deploy never starts | Infra did not succeed. Open the Infra run and fix the error. |
+| Scripts fail with `\r` errors on Windows | Use a WSL terminal. `.gitattributes` already forces LF line endings. |
