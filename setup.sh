@@ -46,10 +46,10 @@ done
 # 4. Tools and GitHub runner on the VM
 VERSION=$(gh api repos/actions/runner/releases/latest -q .tag_name)
 TOKEN=$(gh api -X POST "repos/$REPO/actions/runners/registration-token" -q .token)
-gcloud compute ssh "$VM" --zone="$ZONE" --quiet --command="bash -s" < scripts/setup-runner.sh
+gcloud compute scp scripts/setup-runner.sh scripts/register-runner.sh "$VM:." --zone="$ZONE" --quiet
+gcloud compute ssh "$VM" --zone="$ZONE" --quiet --command="bash setup-runner.sh"
 gcloud compute ssh "$VM" --zone="$ZONE" --quiet \
-  --command="bash -s -- $REPO $TOKEN ${VERSION#v}" < scripts/register-runner.sh
-
+  --command="bash register-runner.sh $REPO $TOKEN ${VERSION#v}"
 # 5. Push the code and start the deployment
 [ -d .git ] || git init -b main
 git add .
