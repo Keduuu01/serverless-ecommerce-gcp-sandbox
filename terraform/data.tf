@@ -2,17 +2,12 @@ locals {
   name = "mastermind"
 }
 
-# Firestore replaces DynamoDB
-resource "google_firestore_database" "main" {
-  name                    = local.name
-  location_id             = var.region
-  type                    = "FIRESTORE_NATIVE"
-  delete_protection_state = "DELETE_PROTECTION_DISABLED"
-  deletion_policy         = "DELETE"
-}
+# Firestore replaces DynamoDB.
+# The database itself is created by scripts/bootstrap.sh: the sandbox account that
+# GitHub Actions uses cannot create Firestore databases, but it can use them.
 
 resource "google_firestore_field" "cart_ttl" {
-  database   = google_firestore_database.main.name
+  database   = local.name
   collection = "carts"
   field      = "expire_at"
   ttl_config {}

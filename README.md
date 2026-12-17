@@ -70,7 +70,7 @@ What you will be asked, in order:
 What the script does for you:
 1. Creates a private GitHub repository
 2. Enables the Google Cloud APIs
-3. Creates the Terraform state bucket (`<project>-tfstate`) and the Artifact Registry repository (`mastermind`)
+3. Creates the Terraform state bucket (`<project>-tfstate`), the Artifact Registry repository (`mastermind`) and the Firestore database (`mastermind`)
 4. Creates the `github-actions-deployer` service account and key
 5. Saves everything as GitHub secrets and variables (and sets `BOOTSTRAP_DONE`)
 6. Commits and pushes the code, which starts Step 2
@@ -126,7 +126,7 @@ gcloud run services proxy mastermind --region us-central1 --port 8080
 
 ## Remove everything
 
-Actions > **Destroy** > Run workflow > type `destroy`. This removes what Terraform created. The state bucket, the image repository and the service account from Step 1 stay.
+Actions > **Destroy** > Run workflow > type `destroy`. This removes what Terraform created. The state bucket, the image repository, the Firestore database and the service account from Step 1 stay.
 
 ## Troubleshooting
 

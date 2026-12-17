@@ -7,13 +7,13 @@
 # What it does (everything the GitHub Actions workflows must NOT do themselves):
 #   1. creates the private GitHub repository
 #   2. enables the Google Cloud APIs
-#   3. creates the Terraform state bucket and the Artifact Registry repository
+#   3. creates the Terraform state bucket, the Artifact Registry repository and the Firestore database
 #   4. creates the deployer service account + key
 #   5. stores secrets/variables in GitHub
 #   6. pushes the code, which starts Infra (infra.yml) and then Deploy (deploy.yml)
 set -euo pipefail
 cd "$(dirname "$0")/.."
-REPO=${1:?usage: bash scripts/bootstrap.sh manojkumarsahoo/serverless-ecommerce-gcp-sandbox}
+REPO=${1:?usage: bash scripts/bootstrap.sh <github-user/repo>}
 REGION=${REGION:-us-central1}
 SA_NAME=github-actions-deployer
 AR_REPO=mastermind
@@ -45,6 +45,10 @@ gcloud storage buckets update "gs://$STATE_BUCKET" --versioning
 gcloud artifacts repositories describe "$AR_REPO" --location="$REGION" --project "$PROJECT_ID" >/dev/null 2>&1 ||
   gcloud artifacts repositories create "$AR_REPO" --repository-format=docker \
     --location="$REGION" --project "$PROJECT_ID"
+
+# Firestore database (the Actions account cannot create it, so it is made here)
+gcloud firestore databases describe --database=mastermind --project "$PROJECT_ID" >/dev/null 2>&1 ||
+  gcloud firestore databases create --database=mastermind --location="$REGION" --project "$PROJECT_ID"
 
 # 4. Service account for GitHub-hosted Actions
 SA_EMAIL="$SA_NAME@$PROJECT_ID.iam.gserviceaccount.com"

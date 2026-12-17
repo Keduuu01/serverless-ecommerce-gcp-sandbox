@@ -35,7 +35,7 @@ resource "google_cloud_run_v2_service" "app" {
       }
       dynamic "env" {
         for_each = {
-          FIRESTORE_DB             = google_firestore_database.main.name
+          FIRESTORE_DB             = local.name
           PROJECT_ID               = var.project_id
           CHECKOUT_TOPIC           = google_pubsub_topic.checkout.id
           ORDERS_SUB               = google_pubsub_subscription.orders.id

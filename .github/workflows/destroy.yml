@@ -1,5 +1,5 @@
 name: Destroy
-# Removes what Terraform created. State bucket and image repository (from bootstrap) stay.
+# Removes what Terraform created. State bucket, image repository and Firestore database (from bootstrap) stay.
 on:
   workflow_dispatch:
     inputs:
