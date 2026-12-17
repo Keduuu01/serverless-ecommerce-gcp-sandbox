@@ -1,34 +1,360 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f7f5f0"><title>Chapter & Co. — Find your next read</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mastermind Books</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=Literata:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--paper:#f7f5f0;--white:#fffefa;--ink:#20271f;--muted:#77796f;--green:#315a42;--line:#e8e5dc;--orange:#c97142;--serif:'Playfair Display',Georgia,serif;--sans:'DM Sans',Arial,sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 var(--sans)}button,input{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}.topnote{text-align:center;background:#253f31;color:#f9f5e9;padding:8px 15px;font-size:12px;letter-spacing:.04em}.nav{height:76px;display:flex;align-items:center;gap:38px;padding:0 max(5vw,24px);background:var(--white);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}.brand{font:700 23px var(--serif);white-space:nowrap;display:flex;align-items:center;gap:9px}.brand-mark{display:inline-grid;place-items:center;width:31px;height:31px;background:var(--green);color:#fff;border-radius:50%;font:600 16px var(--serif)}.navlinks{display:flex;gap:26px;color:#55584f;font-size:13px}.navlinks a:hover{color:var(--green)}.navsearch{margin-left:auto;position:relative;width:min(270px,24vw)}.navsearch input{width:100%;border:1px solid var(--line);border-radius:99px;background:#faf9f6;padding:10px 16px 10px 38px;font-size:13px;outline:none}.navsearch input:focus{border-color:#8ea08f}.searchicon{position:absolute;left:14px;top:9px;color:#7e8178}.iconbtn{border:0;background:transparent;color:var(--ink);font-size:13px;display:flex;align-items:center;gap:7px}.bagcount{background:var(--green);color:white;border-radius:50%;min-width:21px;height:21px;display:grid;place-items:center;font-size:11px}.wrap{max-width:1280px;margin:auto;padding:0 34px}.hero{min-height:445px;margin:30px auto 54px;border-radius:9px;background:#e9eee4;position:relative;overflow:hidden;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;padding:54px 7.5%}.eyebrow{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--green)}h1,h2,h3,p{margin-top:0}.hero h1{font:800 clamp(44px,6vw,74px)/1.02 var(--serif);letter-spacing:-.045em;max-width:560px;margin:15px 0 18px}.hero p{font-size:15px;color:#62685d;max-width:440px;margin-bottom:26px}.primary{border:0;border-radius:5px;background:var(--green);color:#fff;padding:13px 21px;font-size:13px;font-weight:600}.primary:hover{background:#243f2e}.hero-note{font-size:11px;color:#74796e;margin:12px 0 0}.hero-art{height:330px;position:relative;display:grid;place-items:center}.hero-art:before{content:'';position:absolute;width:290px;height:290px;border-radius:50%;background:#dce4d5}.hero-book{position:relative;width:184px;height:255px;background:#bd714b;color:white;transform:rotate(-8deg);border-radius:3px 9px 9px 3px;box-shadow:20px 22px 32px #55604a50;display:flex;flex-direction:column;justify-content:space-between;padding:24px 20px 17px 28px}.hero-book:before{content:'';position:absolute;inset:0 auto 0 12px;width:3px;background:#ffffff52}.hero-book b{font:700 28px/1.05 var(--serif)}.hero-book small{font-size:10px;letter-spacing:.12em;text-transform:uppercase}.floatbook{position:absolute;width:105px;height:145px;padding:15px;background:#486c63;color:white;box-shadow:8px 12px 20px #3333;transform:rotate(10deg);right:5%;top:15%;font:700 16px/1.1 var(--serif);display:flex;align-items:flex-end}.floatbook.two{background:#dfbd77;color:#353528;left:2%;right:auto;top:auto;bottom:8%;transform:rotate(-13deg);width:91px;height:126px}.trust{display:flex;gap:22px;align-items:center;color:#72766d;font-size:12px;margin-top:35px}.trust strong{color:#333}.categories{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:-25px auto 64px}.catpill{border:1px solid var(--line);background:#fffefa;padding:9px 17px;border-radius:99px;color:#55584f;font-size:12px}.catpill:hover,.catpill.active{background:var(--green);border-color:var(--green);color:white}.section{margin:0 auto 60px}.sectionhead{display:flex;align-items:end;justify-content:space-between;margin-bottom:20px}.sectionhead h2{font:700 31px/1.15 var(--serif);letter-spacing:-.025em;margin:5px 0 0}.sectionhead p{font-size:13px;color:var(--muted);margin:6px 0 0}.controls{display:flex;gap:7px}.arrow{width:36px;height:36px;border:1px solid var(--line);border-radius:50%;background:var(--white);font-size:18px;color:var(--green)}.arrow:hover{background:var(--green);color:white}.shelf{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#b9b9ab transparent;padding:4px 2px 18px}.book{scroll-snap-align:start;flex:0 0 174px}.coverwrap{height:232px;display:grid;place-items:center;background:#eeece5;border-radius:5px;position:relative;overflow:hidden}.cover{position:relative;width:132px;height:184px;padding:17px 14px 13px 20px;background:var(--c,#42685c);color:var(--tc,#fff);box-shadow:6px 9px 14px #18241c38;border-radius:2px 6px 6px 2px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .2s}.cover:before{content:'';position:absolute;left:9px;top:0;bottom:0;width:2px;background:#ffffff45}.cover:after{content:'';position:absolute;inset:0 auto 0 13px;width:1px;background:#00000014}.cover .ct{font:700 18px/1.06 var(--serif);letter-spacing:-.025em;z-index:1}.cover .ca{font-size:9px;text-transform:uppercase;letter-spacing:.11em;opacity:.85;z-index:1}.cover .ci{align-self:flex-end;font-size:23px;z-index:1}.book:hover .cover{transform:translateY(-5px) rotate(-1deg)}.tag{position:absolute;top:10px;left:10px;background:#fffefa;color:#35523e;border-radius:3px;padding:4px 7px;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}.bookinfo{padding:12px 3px}.booktitle{font-weight:700;font-size:13px;line-height:1.3;margin-bottom:4px}.author{font-size:11px;color:var(--muted)}.rating{color:#b77a2c;font-size:11px;margin-top:6px}.rating span{color:#818278}.bookbottom{display:flex;justify-content:space-between;align-items:center;margin-top:9px}.price{font-weight:700;font-size:13px}.add{border:1px solid #d8ddd4;color:var(--green);background:transparent;border-radius:4px;padding:6px 9px;font-size:10px;font-weight:700}.add:hover{background:var(--green);color:white}.banner{background:#eee5d6;border-radius:8px;padding:36px 44px;display:flex;align-items:center;justify-content:space-between;margin:4px 0 58px}.banner h2{font:700 30px var(--serif);margin:4px 0}.banner p{font-size:13px;color:#6d6b60;margin:0}.banner .primary{background:#a6603b}.newsletter{background:#293e32;color:#fff;padding:48px 24px;text-align:center;margin-top:60px}.newsletter h2{font:700 31px var(--serif);margin:0 0 8px}.newsletter p{color:#d4ddd4;font-size:13px}.emailrow{display:flex;max-width:420px;margin:20px auto 0;gap:8px}.emailrow input{flex:1;min-width:0;border:0;border-radius:4px;padding:12px 14px}.emailrow button{background:#d6a46e;color:#252a22;border:0;border-radius:4px;padding:0 18px;font-weight:700;font-size:12px}.footer{padding:24px 5vw;display:flex;justify-content:space-between;color:#75786f;font-size:11px;background:#f1efe8}.empty{padding:30px;color:var(--muted)}.drawerback{position:fixed;inset:0;background:#15221870;z-index:8}.drawer{position:fixed;right:0;top:0;height:100vh;width:min(410px,100%);background:var(--white);z-index:9;padding:25px;display:flex;flex-direction:column;box-shadow:-10px 0 30px #17251b26}.drawerhead{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:15px}.drawerhead h2{font:700 25px var(--serif);margin:0}.close{border:0;background:none;font-size:22px}.cartitems{overflow:auto;flex:1}.cartitem{display:flex;gap:12px;align-items:center;padding:15px 0;border-bottom:1px solid var(--line)}.mini{width:44px;height:58px;background:var(--c);color:white;display:grid;place-items:center;font-size:20px}.cartmeta{flex:1}.cartmeta b{display:block;font-size:12px}.cartmeta small{color:var(--muted)}.qty{display:flex;align-items:center;gap:8px}.qty button{border:1px solid var(--line);background:white;border-radius:50%;width:25px;height:25px}.cartfoot{border-top:1px solid var(--line);padding-top:18px}.total{display:flex;justify-content:space-between;font-weight:700;margin-bottom:14px}.hidden{display:none!important}#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#243f2e;color:white;padding:11px 18px;border-radius:5px;z-index:12;box-shadow:0 5px 20px #0002;font-size:12px}
-@media(max-width:760px){.nav{gap:14px;padding:0 18px;height:65px}.navlinks{display:none}.navsearch{width:auto;flex:1}.wrap{padding:0 18px}.hero{grid-template-columns:1fr;min-height:auto;padding:38px 28px 20px;margin-top:18px}.hero h1{font-size:48px}.hero-art{height:265px}.hero-art:before{width:225px;height:225px}.hero-book{width:150px;height:210px}.hero-book b{font-size:23px}.floatbook{width:78px;height:110px}.categories{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;margin:0 -18px 45px;padding:0 18px 8px}.catpill{white-space:nowrap}.sectionhead h2{font-size:26px}.sectionhead p{display:none}.book{flex-basis:154px}.coverwrap{height:211px}.cover{width:120px;height:170px}.banner{padding:27px;gap:15px}.banner h2{font-size:25px}.banner .primary{white-space:nowrap}.trust{gap:12px;flex-wrap:wrap}.footer{gap:15px;flex-wrap:wrap}}
-@media(max-width:420px){.brand{font-size:19px}.navsearch{display:none}.hero h1{font-size:43px}.banner{align-items:flex-start;flex-direction:column}.sectionhead h2{font-size:24px}}
-</style></head>
-<body><div class="topnote">A little something for your next chapter · Free delivery on orders over $35</div>
-<header class="nav"><a class="brand" href="#top"><span class="brand-mark">c</span>chapter & co.</a><nav class="navlinks"><a href="#technology">Technology</a><a href="#confidence">Personal growth</a><a href="#allbooks">All books</a></nav><label class="navsearch"><span class="searchicon">⌕</span><input id="search" placeholder="Search books, authors…" aria-label="Search books and authors"></label><button class="iconbtn" id="bagbtn" aria-label="Open shopping bag">Bag <span class="bagcount" id="bagcount">0</span></button></header>
-<main class="wrap" id="top"><section class="hero"><div><div class="eyebrow">Stories for wherever you’re going</div><h1>Find your next<br>great read.</h1><p>From the command line to a little more confidence in yourself. Meet the books that make your next step feel possible.</p><a class="primary" href="#allbooks">Explore all books&nbsp; →</a><div class="trust"><span>✦ Thoughtfully picked</span><span>✦ For curious minds</span><span>✦ 4.9 reader rating</span></div></div><div class="hero-art" aria-label="Featured book, The Art of Starting"><div class="floatbook">A softer<br>kind of<br>ambition</div><div class="hero-book"><small>the everyday series</small><b>The Art of<br>Starting</b><small>Small steps. Real change.</small></div><div class="floatbook two">MAKE<br>SPACE<br>TO GROW</div></div></section>
-<div class="categories" id="categories"></div>
-<div id="shelves"></div>
-<section class="banner"><div><div class="eyebrow">A good place to begin</div><h2>New here? Start with a bestseller.</h2><p>Reader-loved picks for your work, your mind, and everything in between.</p></div><a class="primary" href="#bestsellers">See bestsellers&nbsp; →</a></section>
-<section class="section" id="allbooks"><div class="sectionhead"><div><div class="eyebrow">The whole collection</div><h2>Explore all books</h2><p>Find something useful, inspiring, or just really good.</p></div></div><div id="allgrid" class="shelf" style="flex-wrap:wrap;overflow:visible"></div></section>
-<section class="newsletter"><h2>A good read, now and then.</h2><p>New books, thoughtful notes, and the occasional little discount.</p><form class="emailrow" id="subscribe"><input type="email" required placeholder="Your email address" aria-label="Your email address"><button>Count me in</button></form></section></main><footer class="footer"><a class="brand" href="#top"><span class="brand-mark">c</span>chapter & co.</a><span>Made for curious minds. © 2026 Chapter & Co.</span><span>Books for every kind of becoming.</span></footer>
-<div class="drawerback hidden" id="backdrop"></div><aside class="drawer hidden" id="drawer"><div class="drawerhead"><h2>Your book bag</h2><button class="close" id="close">×</button></div><div class="cartitems" id="cartitems"></div><div class="cartfoot"><div class="total"><span>Subtotal</span><span id="total">$0.00</span></div><button class="primary" style="width:100%" id="checkout">Continue to checkout</button></div></aside><div id="toast" class="hidden"></div>
+:root{--bg:#e9edf6;--card:#fff;--ink:#14204a;--muted:#59628a;--blue:#2b47c9;--gold:#f2b33d;--wood:#9a6a3f;--line:#d5dbeb}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Literata,Georgia,serif;min-height:100vh}
+h1,h2,h3,header b,.cover,.btn,.chip,.status{font-family:"Bricolage Grotesque",system-ui,sans-serif}
+.hidden{display:none!important}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+header{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding:12px 5vw;background:var(--ink);color:#fff;box-shadow:0 2px 0 var(--gold)}
+header b{display:flex;align-items:center;gap:10px;font-size:1.35rem;margin-right:auto;letter-spacing:-.01em}
+.logo{width:18px;height:24px;background:var(--gold);border-radius:2px 5px 5px 2px;box-shadow:inset 5px 0 rgba(0,0,0,.25)}
+header button{color:#fff;padding:4px 2px;border-bottom:3px solid transparent}
+header button.active{border-color:var(--gold)}
+header .btn.ghost{border:1px solid rgba(255,255,255,.5);padding:6px 16px}
+#bagBtn{display:flex;gap:8px;align-items:center}
+#badge{background:var(--gold);color:var(--ink);border-radius:99px;min-width:22px;text-align:center;font-size:.85rem;font-weight:600}
+#email{font-size:.9rem;opacity:.8}
+.btn{background:var(--blue);color:#fff;padding:9px 20px;border-radius:99px;font-weight:500;transition:background .15s}
+.btn:hover{background:#1f379f}
+.btn.ghost{background:none;border:1px solid currentColor;color:inherit}
+.btn.sm{padding:6px 14px;font-size:.9rem}
+.btn:disabled{opacity:.45;cursor:default}
+main{max-width:1120px;margin:auto;padding:44px 5vw 72px}
+.hero h1{font-size:clamp(2.5rem,7vw,4.4rem);font-weight:800;letter-spacing:-.035em;max-width:11ch}
+.hero p{color:var(--muted);max-width:46ch;margin:14px 0 30px}
+.bar{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center;margin-bottom:40px}
+.bar input{flex:0 1 280px}
+input{width:100%;padding:11px 16px;border:1px solid var(--line);border-radius:99px;background:var(--card)}
+.box input{border-radius:8px}
+#chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:7px 16px;border-radius:99px;border:1px solid var(--line);background:var(--card);text-transform:capitalize}
+.chip.active{background:var(--ink);border-color:var(--ink);color:#fff}
+#products{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));row-gap:46px}
+.book{display:flex;flex-direction:column}
+.stand{height:226px;display:flex;align-items:flex-end;justify-content:center}
+.cover{--c:#1f7a6d;--t:#fff;position:relative;width:132px;height:var(--h,184px);display:flex;flex-direction:column;justify-content:space-between;padding:16px 14px 12px 24px;background:linear-gradient(90deg,rgba(0,0,0,.3) 0 10px,rgba(255,255,255,.16) 10px 12px,transparent 12px),var(--c);color:var(--t);border-radius:2px 8px 8px 2px;box-shadow:6px 8px 14px rgba(20,32,74,.28);transform-origin:bottom left;transition:transform .25s}
+.cover span{font-weight:800;font-size:1.2rem;line-height:1.08;letter-spacing:-.01em}
+.cover i{font-style:normal;font-size:1.4rem;align-self:flex-end}
+.book:nth-child(3n+2) .cover{--h:200px}.book:nth-child(3n+3) .cover{--h:172px}
+.t-mindset{--c:#1c2f78}.t-money{--c:#f2b33d;--t:#14204a}.t-career{--c:#c43d63}
+.book:hover .cover{transform:translateY(-8px) rotate(-2deg)}
+.shelf{height:16px;background:linear-gradient(#b98255,var(--wood) 40%,#6f4724);box-shadow:0 6px 10px rgba(20,32,74,.22)}
+.info{padding:14px 16px 0;display:flex;flex-direction:column;gap:12px;flex:1}
+.info p{font-size:.92rem;color:var(--muted);line-height:1.45}
+.buy{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto}
+.buy b{font-family:"Bricolage Grotesque",sans-serif;font-size:1.25rem}
+@keyframes drop{from{transform:translateY(-46px);opacity:0}}
+.book.drop .cover{animation:drop .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*70ms)}
+.empty{color:var(--muted);padding:24px 0}
+.overlay{position:fixed;inset:0;background:rgba(20,32,74,.55);backdrop-filter:blur(2px);z-index:10}
+#drawer{position:fixed;z-index:11;top:0;right:0;bottom:0;width:min(400px,100%);background:var(--card);display:flex;flex-direction:column;box-shadow:-12px 0 40px rgba(20,32,74,.25)}
+.head{display:flex;justify-content:space-between;align-items:center;padding:20px 22px;border-bottom:1px solid var(--line)}
+.head h2{font-size:1.5rem}
+#cartItems{flex:1;overflow:auto;padding:6px 22px}
+.item{display:flex;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.item .em{width:46px;height:46px;display:grid;place-items:center;background:var(--bg);border-radius:8px;font-size:1.4rem}
+.item .meta{flex:1;display:flex;flex-direction:column;line-height:1.3}
+.qty{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:99px;padding:2px 4px}
+.qty button{width:26px;height:26px;border-radius:50%}.qty button:hover{background:var(--bg)}
+.foot{padding:18px 22px;border-top:1px solid var(--line);display:grid;gap:14px}
+.sum{display:flex;justify-content:space-between;font-weight:600;font-size:1.1rem}
+.foot .btn{padding:12px}
+.order{background:var(--card);padding:20px 22px;margin-bottom:16px;border-radius:10px;border-left:5px solid var(--gold);max-width:720px;display:grid;gap:8px}
+.order .top{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.order .top b{margin-right:auto}
+.status{background:#d9f2e6;color:#14603f;padding:2px 12px;border-radius:99px;font-size:.85rem;text-transform:capitalize}
+.date{color:var(--muted);font-size:.9rem}
+.order .line{display:flex;justify-content:space-between;gap:12px}
+.order .sum{border-top:1px solid var(--line);padding-top:10px}
+#authModal{position:fixed;inset:0;z-index:12;display:grid;place-items:center;padding:16px}
+.box{position:relative;background:var(--card);padding:30px;border-radius:14px;width:min(400px,100%);display:grid;gap:12px;box-shadow:0 20px 60px rgba(20,32,74,.35)}
+.box h2{font-size:1.8rem}.box p{color:var(--muted);font-size:.95rem}
+#authErr{color:#b3261e;min-height:1.2em}
+.linkbtn{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+#toasts{position:fixed;z-index:20;bottom:18px;left:16px;right:16px;display:grid;justify-items:center;gap:8px;pointer-events:none}
+.toast{background:var(--ink);color:#fff;padding:11px 18px;border-radius:99px;box-shadow:0 6px 20px rgba(20,32,74,.3)}.toast.ok{background:#1d7a52}.toast.bad{background:#b3261e}
+@media(max-width:600px){#products{grid-template-columns:repeat(2,1fr)}.cover{width:120px}}
+@media(prefers-reduced-motion:reduce){.book.drop .cover{animation:none}.cover{transition:none}}
+</style></head><body>
+<header><b><span class="logo"></span>Mastermind Books</b>
+<button id="nav-shop" class="active" onclick="show('shop')">Books</button>
+<button id="nav-orders" class="hidden" onclick="show('orders')">My orders</button>
+<button id="bagBtn" onclick="openCart()">Bag <span id="badge" class="hidden">0</span></button>
+<span id="email" class="hidden"></span>
+<button id="loginBtn" class="btn ghost" onclick="openAuth('login')">Log in</button>
+<button id="logoutBtn" class="btn ghost hidden" onclick="logout()">Log out</button></header>
+<main>
+<section id="view-shop">
+<div class="hero"><h1>Books that help you grow</h1><p>Mindset, money and career reads. Add a book to your bag and we email your order confirmation.</p></div>
+<div class="bar"><input id="q" type="search" placeholder="Search by title" aria-label="Search by title" oninput="loadProducts()"><div id="chips"></div></div>
+<div id="products"></div>
+</section>
+<section id="view-orders" class="hidden"><div class="hero"><h1>My orders</h1></div><div id="orders"></div></section>
+</main>
+<div id="cartOverlay" class="overlay hidden" onclick="closeCart()"></div>
+<aside id="drawer" class="hidden"><div class="head"><h2>Your bag</h2><button onclick="closeCart()">Close</button></div>
+<div id="cartItems"></div>
+<div class="foot"><div class="sum"><span>Total</span><span id="cartTotal">$0.00</span></div>
+<button id="checkoutBtn" class="btn" onclick="checkout()">Place order</button></div></aside>
+<div id="authModal" class="hidden"><div class="overlay" onclick="closeAuth()"></div><div class="box">
+<h2 id="authTitle">Log in</h2><p id="authSub"></p>
+<input id="aEmail" type="email" placeholder="Email" autocomplete="email">
+<input id="aPw" type="password" placeholder="Password">
+<input id="aCode" class="hidden"><p id="authErr"></p>
+<button id="authBtn" class="btn" onclick="submitAuth()">Log in</button>
+<button id="authSwitch" class="linkbtn" onclick="switchAuth()">Create an account</button>
+<button id="resendBtn" class="linkbtn hidden" onclick="resendCode()">Resend link</button>
+</div></div>
+<div id="toasts"></div>
+<script src="config.js"></script>
 <script>
-const fallbackBooks=[
-{id:'b001',title:'Small Steps, Long Roads',cat:'Habits',price:15,author:'Nisha Das',icon:'✦',color:'#547264',desc:'A gentle guide to building habits that last.'},{id:'b002',title:'The Ten-Minute Start',cat:'Habits',price:12,author:'Rohit Menon',icon:'◷',color:'#cc8059',desc:'Make space for the things you keep putting off.'},{id:'b003',title:'Mornings That Work',cat:'Habits',price:11.5,author:'Priya Kulkarni',icon:'☼',color:'#d4ad62',text:'#39382e',desc:'Build a morning routine that fits your real life.'},{id:'b004',title:'The Unhurried Mind',cat:'Confidence',price:13.5,author:'Carl Weiss',icon:'〰',color:'#586788',desc:'Find more calm in a world that asks for more.'},{id:'b005',title:'Begin Again Gently',cat:'Confidence',price:12.5,author:'Farah Ali',icon:'❋',color:'#bd705f',desc:'A kinder way to move through change.'},{id:'b006',title:'Quiet Confidence',cat:'Confidence',price:14,author:'Lena Hart',icon:'✺',color:'#75834f',desc:'Trust yourself, speak clearly, take up space.'},{id:'b007',title:'Your First Job, Well Done',cat:'Career',price:16,author:'Arjun Sen',icon:'↗',color:'#49716a',desc:'A practical companion for starting your career.'},{id:'b008',title:'Speak Up Simply',cat:'Career',price:13,author:'Meera Rao',icon:'✳',color:'#bd704b',desc:'Make your ideas clear and your voice heard.'},{id:'b009',title:'Rupee by Rupee',cat:'Money',price:10,author:'Sanjay Iyer',icon:'₹',color:'#536840',desc:'A refreshingly simple guide to personal finance.'},{id:'b010',title:'The Calm Budget',cat:'Money',price:12,author:'Tom Okafor',icon:'◉',color:'#cfab65',text:'#39382e',desc:'Make a money plan you can actually stick to.'},
-{id:'b011',title:'Linux for the Curious',cat:'Linux & command line',price:18,author:'Aditi Sharma',icon:'⌘',color:'#313b56',desc:'Get comfortable at the command line, one command at a time.',tag:'Bestseller'},{id:'b012',title:'The Linux Command Line',cat:'Linux & command line',price:22,author:'William Shotts',icon:'$_',color:'#243a36',desc:'A complete introduction to the Linux command line.'},{id:'b013',title:'Shell Scripts Made Simple',cat:'Linux & command line',price:19,author:'Kara Benton',icon:'#!',color:'#9a6548',desc:'Automate the repetitive stuff with practical shell scripts.'},{id:'b014',title:'Python, Step by Step',cat:'Python',price:17,author:'Rohan Mehta',icon:'Py',color:'#426b80',desc:'Learn Python by building small, useful projects.',tag:'Reader favourite'},{id:'b015',title:'Automate the Boring Stuff',cat:'Python',price:24,author:'Al Sweigart',icon:'⚙',color:'#b38d45',text:'#29291f',desc:'Practical programming for total beginners.'},{id:'b016',title:'Python Projects for Beginners',cat:'Python',price:20,author:'L. N. Harper',icon:'{ }',color:'#485b8a',desc:'Build confidence through hands-on Python projects.'},{id:'b017',title:'Generative AI, Clearly',cat:'Generative AI',price:21,author:'Maya Krishnan',icon:'✳',color:'#704c83',desc:'Understand the ideas behind the tools changing our world.',tag:'New'},{id:'b018',title:'The Everyday Prompt',cat:'Generative AI',price:16,author:'Noah Kim',icon:'✧',color:'#3d6c70',desc:'A practical guide to working creatively with AI.'},{id:'b019',title:'Building with LLMs',cat:'Generative AI',price:27,author:'S. Patel & J. Wong',icon:'AI',color:'#3f506e',desc:'From first prompt to a useful AI-powered application.'},{id:'b020',title:'Designing Data-Intensive Apps',cat:'Technology',price:29,author:'Martin Kleppmann',icon:'◈',color:'#7c553e',desc:'The big ideas behind reliable, scalable systems.'},{id:'b021',title:'The Pragmatic Programmer',cat:'Technology',price:25,author:'David Thomas & Andrew Hunt',icon:'</>',color:'#394c4a',desc:'A timeless guide to becoming a better programmer.',tag:'Bestseller'},{id:'b022',title:'Clean Code',cat:'Technology',price:24,author:'Robert C. Martin',icon:'{ }',color:'#536783',desc:'Write code that is clear, considered, and maintainable.'},{id:'b023',title:'Atomic Habits',cat:'Habits',price:18,author:'James Clear',icon:'✦',color:'#547264',desc:'Tiny changes, remarkable results.',tag:'Bestseller'},{id:'b024',title:'The Confidence Code',cat:'Confidence',price:17,author:'Katty Kay & Claire Shipman',icon:'✹',color:'#b87457',desc:'The science and art of self-assurance.'},{id:'b025',title:'Deep Work',cat:'Career',price:16,author:'Cal Newport',icon:'◉',color:'#3d526a',desc:'Rules for focused success in a distracted world.'},{id:'b026',title:'I Will Teach You to Be Rich',cat:'Money',price:19,author:'Ramit Sethi',icon:'$',color:'#687247',desc:'A no-nonsense guide to getting your money right.'},{id:'b027',title:'Learning JavaScript',cat:'Technology',price:23,author:'Ethan Brown',icon:'JS',color:'#be9a4c',text:'#28251e',desc:'A hands-on guide to modern JavaScript.'},{id:'b028',title:'The Creative Act',cat:'Creativity',price:20,author:'Rick Rubin',icon:'✺',color:'#b9768b',desc:'A way of being, making, and noticing.'},{id:'b029',title:'Steal Like an Artist',cat:'Creativity',price:14,author:'Austin Kleon',icon:'✎',color:'#52746c',desc:'10 things nobody told you about being creative.'},{id:'b030',title:'Make Time',cat:'Habits',price:17,author:'Jake Knapp & John Zeratsky',icon:'◷',color:'#55758b',desc:'How to focus on what matters every day.'},{id:'b031',title:'Journey to FDE',cat:'Technology',price:20,author:'Veerababu Narni',icon:'↗',color:'#bd714b',desc:'A practical journey into forward-deployed engineering.'},{id:'b032',title:'Master Multicloud Using AI',cat:'Generative AI',price:24,author:'Veerababu Narni',icon:'☁',color:'#426b80',desc:'Explore AI-powered approaches to working across multicloud environments.'}
-];
-let books=fallbackBooks;
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));let cart=JSON.parse(localStorage.chapterCart||'{}'),active='All',needle='';const cats=['All','Linux & command line','Python','Generative AI','Technology','Confidence','Habits','Career','Money','Creativity'];
-function card(b){return `<article class="book" data-id="${b.id}"><div class="coverwrap">${b.tag?`<span class="tag">${esc(b.tag)}</span>`:''}<div class="cover" style="--c:${b.color};--tc:${b.text||'#fff'}"><span class="ca">${esc(b.cat)}</span><span class="ct">${esc(b.title)}</span><span class="ci">${esc(b.icon)}</span><span class="ca">${esc(b.author)}</span></div></div><div class="bookinfo"><div class="booktitle">${esc(b.title)}</div><div class="author">${esc(b.author)}</div><div class="rating">★★★★★ <span>(4.${(b.id.charCodeAt(3)%4+6)})</span></div><div class="bookbottom"><span class="price">$${b.price.toFixed(2)}</span><button class="add" onclick="add('${b.id}')">Add to bag</button></div></div></article>`}
-function shelf(id,title,sub,items){return `<section class="section" id="${id}"><div class="sectionhead"><div><div class="eyebrow">${sub}</div><h2>${title}</h2></div><div class="controls"><button class="arrow" aria-label="Scroll shelf left" onclick="scrollShelf('${id}',-1)">‹</button><button class="arrow" aria-label="Scroll shelf right" onclick="scrollShelf('${id}',1)">›</button></div></div><div class="shelf">${items.map(card).join('')}</div></section>`}
-function render(){let f=books.filter(b=>(active==='All'||b.cat===active)&&(!needle||(b.title+' '+b.author+' '+b.cat+' '+b.desc).toLowerCase().includes(needle)));document.getElementById('categories').innerHTML=cats.map(c=>`<button class="catpill ${c===active?'active':''}" onclick="setCat('${esc(c)}')">${esc(c)}</button>`).join('');const topSections=active==='All'&&!needle?[["technology","Technology, made approachable","Linux · Python · AI",books.filter(b=>['Linux & command line','Python','Generative AI','Technology'].includes(b.cat))],["confidence","A little more confidence","Books for your next chapter",books.filter(b=>['Confidence','Habits','Career'].includes(b.cat))],["bestsellers","Reader favourites","The ones people keep passing along",books.filter(b=>b.tag==='Bestseller'||b.cat==='Money')]]:[["results","Books for your search","A shelf picked for you",f]];document.getElementById('shelves').innerHTML=topSections.map(s=>shelf(...s)).join('');document.getElementById('allgrid').innerHTML=f.length?f.map(card).join(''):'<div class="empty">No books found. Try another title or category.</div>';renderCart()}
-function setCat(c){active=c;render();if(c!=='All')document.getElementById('allbooks').scrollIntoView({behavior:'smooth',block:'start'})}function scrollShelf(id,d){const el=document.querySelector(`#${id} .shelf`);if(el)el.scrollBy({left:d*600,behavior:'smooth'})}function add(id){cart[id]=(cart[id]||0)+1;localStorage.chapterCart=JSON.stringify(cart);renderCart();say('Added to your book bag')}
-function renderCart(){const count=Object.values(cart).reduce((a,b)=>a+b,0);document.getElementById('bagcount').textContent=count;const items=books.filter(b=>cart[b.id]);document.getElementById('cartitems').innerHTML=items.length?items.map(b=>`<div class="cartitem"><div class="mini" style="--c:${b.color}">${esc(b.icon)}</div><div class="cartmeta"><b>${esc(b.title)}</b><small>$${b.price.toFixed(2)}</small></div><div class="qty"><button onclick="qty('${b.id}',-1)">−</button>${cart[b.id]}<button onclick="qty('${b.id}',1)">+</button></div></div>`).join(''):'<div class="empty">Your bag is waiting for a good book.</div>';const total=items.reduce((s,b)=>s+b.price*cart[b.id],0);document.getElementById('total').textContent='$'+total.toFixed(2)}function qty(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];localStorage.chapterCart=JSON.stringify(cart);renderCart()}function say(t){const e=document.getElementById('toast');e.textContent=t;e.classList.remove('hidden');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>e.classList.add('hidden'),1800)}function toggleBag(open){document.getElementById('drawer').classList.toggle('hidden',!open);document.getElementById('backdrop').classList.toggle('hidden',!open)}document.getElementById('search').addEventListener('input',e=>{needle=e.target.value.trim().toLowerCase();active='All';render()});document.getElementById('bagbtn').onclick=()=>toggleBag(true);document.getElementById('close').onclick=()=>toggleBag(false);document.getElementById('backdrop').onclick=()=>toggleBag(false);document.getElementById('checkout').onclick=()=>say(cart&&Object.keys(cart).length?'Checkout is ready to connect to your store.':'Add a book to your bag first.');document.getElementById('subscribe').onsubmit=e=>{e.preventDefault();say('You’re on the list — thank you!');e.target.reset()};render();fetch('products.json').then(r=>{if(!r.ok)throw new Error('Catalog unavailable');return r.json()}).then(data=>{if(!Array.isArray(data))throw new Error('Invalid catalog');books=data;render()}).catch(()=>{});
-</script></body></html>
+const CFG = window.APP_CONFIG;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const money = n => "$" + Number(n).toFixed(2);
+
+let user = localStorage.email && localStorage.idToken ? localStorage.email : null;
+let cart = [];                       // [{product_id,name,price,qty,emoji}]
+let products = [], category = "", authMode = "login", pendingEmail = "", pendingToken = "";
+let pollTimers = [];
+
+/* ---------- helpers ---------- */
+function toast(msg, type = "") {
+  const t = document.createElement("div");
+  t.className = "toast " + type; t.textContent = msg;
+  $("toasts").appendChild(t); setTimeout(() => t.remove(), 4200);
+}
+
+const idp = async (method, body) => {
+  const r = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:${method}?key=${CFG.apiKey}`,
+    { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  const j = await r.json();
+  if (!r.ok) throw new Error((j.error && j.error.message || "Request failed").replace(/_/g, " "));
+  return j;
+};
+const sendVerification = idToken => idp("sendOobCode", { requestType: "VERIFY_EMAIL", idToken });
+
+async function refreshToken() {
+  if (!localStorage.refreshToken) return false;
+  try {
+    const r = await fetch(`https://securetoken.googleapis.com/v1/token?key=${CFG.apiKey}`,
+      { method: "POST", body: new URLSearchParams({ grant_type: "refresh_token", refresh_token: localStorage.refreshToken }) });
+    if (!r.ok) return false;
+    localStorage.idToken = (await r.json()).id_token; return true;
+  } catch { return false; }
+}
+
+async function api(path, opts = {}, retry = true) {
+  const headers = { ...(opts.headers || {}) };
+  if (localStorage.idToken) headers["X-User-Token"] = localStorage.idToken;
+  const r = await fetch("/api" + path, { ...opts, headers });
+  if (r.status === 401 && user) {
+    if (retry && await refreshToken()) return api(path, opts, false);
+    logout(true); throw new Error("Session expired - please log in again");
+  }
+  return r.json();
+}
+
+/* ---------- views ---------- */
+function show(v) {
+  if (v === "orders" && !user) { openAuth("login"); return; }
+  $("view-shop").classList.toggle("hidden", v !== "shop");
+  $("view-orders").classList.toggle("hidden", v !== "orders");
+  $("nav-shop").classList.toggle("active", v === "shop");
+  $("nav-orders").classList.toggle("active", v === "orders");
+  if (v === "orders") loadOrders();
+  window.scrollTo(0, 0);
+}
+
+function renderAccount() {
+  $("email").textContent = user || ""; $("email").classList.toggle("hidden", !user);
+  $("loginBtn").classList.toggle("hidden", !!user);
+  $("logoutBtn").classList.toggle("hidden", !user);
+  $("nav-orders").classList.toggle("hidden", !user);
+}
+
+/* ---------- products ---------- */
+async function loadProducts() {
+  const params = new URLSearchParams();
+  if ($("q").value.trim()) params.set("q", $("q").value.trim());
+  if (category) params.set("category", category);
+  try {
+    const data = await api("/products?" + params.toString());
+    products = data.items || [];
+    if (!category && !$("q").value.trim()) renderChips();
+    renderProducts();
+  } catch (e) { toast(e.message, "bad"); }
+}
+
+function renderChips() {
+  const cats = ["", ...new Set(products.map(p => p.category))];
+  $("chips").innerHTML = cats.map(c =>
+    `<button class="chip ${c === category ? "active" : ""}" onclick="setCategory('${esc(c)}')">${c || "All"}</button>`).join("");
+}
+function setCategory(c) { category = c; $("q").value = ""; loadProducts().then(() => {
+  document.querySelectorAll(".chip").forEach(el => el.classList.toggle("active", (el.textContent === "All" ? "" : el.textContent) === c));
+}); }
+
+let firstPaint = true;
+function renderProducts() {
+  if (!products.length) { $("products").innerHTML = `<div class="empty">No books match. Try another title or choose All.</div>`; return; }
+  const drop = firstPaint ? " drop" : ""; firstPaint = false;
+  $("products").innerHTML = products.map((p, n) => `
+    <article class="book${drop}" style="--i:${n}">
+      <div class="stand"><div class="cover t-${esc(p.category)}"><span>${esc(p.name)}</span><i>${esc(p.emoji || "")}</i></div></div>
+      <div class="shelf"></div>
+      <div class="info"><p>${esc(p.description)}</p>
+        <div class="buy"><b>${money(p.price)}</b><button class="btn sm" onclick="addToCart('${esc(p.product_id)}')">Add to bag</button></div></div>
+    </article>`).join("");
+}
+
+/* ---------- cart ---------- */
+function persistGuest() { if (!user) localStorage.guestCart = JSON.stringify(cart); }
+async function saveCart() {
+  persistGuest();
+  if (user) { try { await api("/cart", { method: "PUT", body: JSON.stringify({ items: cart }) }); } catch (e) { toast(e.message, "bad"); } }
+}
+function renderCart() {
+  const count = cart.reduce((s, i) => s + i.qty, 0);
+  $("badge").textContent = count; $("badge").classList.toggle("hidden", !count);
+  $("cartTotal").textContent = money(cart.reduce((s, i) => s + i.qty * i.price, 0));
+  $("checkoutBtn").disabled = !count;
+  $("cartItems").innerHTML = cart.length ? cart.map(i => `
+    <div class="item"><div class="em">${esc(i.emoji || "📦")}</div>
+      <div class="meta"><b>${esc(i.name)}</b><span style="color:var(--muted)">${money(i.price)}</span></div>
+      <div class="qty"><button onclick="changeQty('${esc(i.product_id)}',-1)">−</button><span>${i.qty}</span><button onclick="changeQty('${esc(i.product_id)}',1)">+</button></div>
+    </div>`).join("") : `<div class="empty">Your bag is empty</div>`;
+}
+async function addToCart(id) {
+  const p = products.find(x => x.product_id === id); if (!p) return;
+  const f = cart.find(i => i.product_id === id);
+  f ? f.qty++ : cart.push({ product_id: p.product_id, name: p.name, price: p.price, emoji: p.emoji, qty: 1 });
+  renderCart(); toast(p.name + " added to your bag"); await saveCart();
+}
+async function changeQty(id, d) {
+  const f = cart.find(i => i.product_id === id); if (!f) return;
+  f.qty += d; if (f.qty <= 0) cart = cart.filter(i => i.product_id !== id);
+  renderCart(); await saveCart();
+}
+function openCart() { $("cartOverlay").classList.remove("hidden"); $("drawer").classList.remove("hidden"); }
+function closeCart() { $("cartOverlay").classList.add("hidden"); $("drawer").classList.add("hidden"); }
+
+async function checkout() {
+  if (!user) { closeCart(); toast("Please log in to checkout"); openAuth("login"); return; }
+  $("checkoutBtn").disabled = true;
+  try {
+    await saveCart();
+    const r = await api("/cart/checkout", { method: "POST" });
+    if (r.message && r.total === undefined) { toast(r.message, "bad"); $("checkoutBtn").disabled = false; return; }
+    cart = []; renderCart(); closeCart();
+    toast(`Order placed (${money(r.total)}). Confirmation email sent to ${user}`, "ok");
+    show("orders");
+    pollTimers.forEach(clearTimeout);
+    pollTimers = [setTimeout(loadOrders, 3500), setTimeout(loadOrders, 8000)];
+  } catch (e) { toast(e.message, "bad"); $("checkoutBtn").disabled = false; }
+}
+
+/* ---------- orders ---------- */
+async function loadOrders() {
+  if (!user) return;
+  try {
+    const r = await api("/orders"); const list = r.orders || [];
+    $("orders").innerHTML = list.length ? list.map(o => {
+      const d = new Date(String(o.created_at).replace(" ", "T") + "Z");
+      return `<div class="order">
+        <div class="top"><b>Order #${esc(o.id)}</b><span class="status">${esc(o.status)}</span>
+          <span class="date">${isNaN(d) ? esc(o.created_at) : d.toLocaleString()}</span></div>
+        ${(o.items || []).map(i => `<div class="line"><span>${esc(i.name)} × ${esc(i.qty)}</span><span>${money(i.price * i.qty)}</span></div>`).join("")}
+        <div class="sum"><span>Total</span><span>${money(o.total)}</span></div></div>`;
+    }).join("") : `<div class="empty">No orders yet. Pick a book to start.</div>`;
+  } catch (e) { toast(e.message, "bad"); }
+}
+
+/* ---------- auth ---------- */
+function openAuth(mode) { setAuthMode(mode); $("authModal").classList.remove("hidden"); $("aEmail").focus(); }
+function closeAuth() { $("authModal").classList.add("hidden"); $("authErr").textContent = ""; }
+function switchAuth() { setAuthMode(authMode === "login" ? "signup" : "login"); }
+function setAuthMode(m) {
+  authMode = m; $("authErr").textContent = "";
+  const cfg = {
+    login:   ["Log in", "Welcome back to Mastermind Books.", "Log in", "Create an account"],
+    signup:  ["Create account", "Use an email you can open - we send your order confirmations there.", "Sign up", "I already have an account"],
+    confirm: ["Verify your email", "Click the link we emailed you (check spam), then continue.", "I have verified - log in", "Back to log in"]
+  }[m];
+  $("authTitle").textContent = cfg[0]; $("authSub").textContent = cfg[1];
+  $("authBtn").textContent = cfg[2]; $("authSwitch").textContent = cfg[3];
+  $("aCode").classList.add("hidden");
+  $("resendBtn").classList.toggle("hidden", m !== "confirm");
+  $("aPw").autocomplete = m === "login" ? "current-password" : "new-password";
+}
+
+async function submitAuth() {
+  const email = ($("aEmail").value.trim() || pendingEmail).toLowerCase(), pw = $("aPw").value;
+  $("authErr").textContent = ""; $("authBtn").disabled = true;
+  try {
+    if (authMode === "signup") {
+      const r = await idp("signUp", { email, password: pw, returnSecureToken: true });
+      await sendVerification(r.idToken);
+      pendingEmail = email; pendingToken = r.idToken; setAuthMode("confirm"); toast("Verification link sent to " + email, "ok");
+    } else {
+      await doLogin(email, pw);
+    }
+  } catch (e) {
+    $("authErr").textContent = e.message;
+  } finally { $("authBtn").disabled = false; }
+}
+
+async function doLogin(email, pw) {
+  const r = await idp("signInWithPassword", { email, password: pw, returnSecureToken: true });
+  const info = await idp("lookup", { idToken: r.idToken });
+  if (!info.users[0].emailVerified) {
+    pendingEmail = email; pendingToken = r.idToken; setAuthMode("confirm");
+    throw new Error("Open the link in your email first, then try again.");
+  }
+  localStorage.idToken = r.idToken;
+  localStorage.refreshToken = r.refreshToken;
+  localStorage.email = email; user = email;
+  closeAuth(); renderAccount(); toast("Welcome, " + email, "ok");
+  await mergeCartAfterLogin();
+}
+
+async function mergeCartAfterLogin() {
+  const guest = JSON.parse(localStorage.guestCart || "[]"); localStorage.removeItem("guestCart");
+  let server = [];
+  try { server = (await api("/cart")).items || []; } catch {}
+  const map = new Map();
+  [...server, ...guest].forEach(i => {
+    const p = products.find(x => x.product_id === i.product_id);
+    const e = map.get(i.product_id);
+    e ? (e.qty += i.qty) : map.set(i.product_id, { ...i, emoji: i.emoji || (p && p.emoji) });
+  });
+  cart = [...map.values()]; renderCart();
+  if (guest.length) await saveCart();
+}
+
+async function resendCode() {
+  try { await sendVerification(pendingToken); toast("New link sent", "ok"); }
+  catch (e) { $("authErr").textContent = e.message; }
+}
+
+function logout(expired) {
+  localStorage.clear(); user = null; cart = []; renderCart(); renderAccount(); show("shop");
+  if (!expired) toast("Logged out");
+}
+
+/* ---------- start ---------- */
+(async function init() {
+  renderAccount(); renderCart();
+  await loadProducts();
+  if (user) { await mergeCartAfterLogin(); }
+  else { cart = JSON.parse(localStorage.guestCart || "[]"); renderCart(); }
+})();
+</script>
+</body>
+</html>
