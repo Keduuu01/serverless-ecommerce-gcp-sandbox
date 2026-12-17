@@ -1,331 +1,82 @@
 [
-  {
-    "id": "b001",
-    "title": "Small Steps, Long Roads",
-    "cat": "Habits",
-    "price": 15,
-    "author": "Nisha Das",
-    "icon": "✦",
-    "color": "#547264",
-    "desc": "A gentle guide to building habits that last."
-  },
-  {
-    "id": "b002",
-    "title": "The Ten-Minute Start",
-    "cat": "Habits",
-    "price": 12,
-    "author": "Rohit Menon",
-    "icon": "◷",
-    "color": "#cc8059",
-    "desc": "Make space for the things you keep putting off."
-  },
-  {
-    "id": "b003",
-    "title": "Mornings That Work",
-    "cat": "Habits",
-    "price": 11.5,
-    "author": "Priya Kulkarni",
-    "icon": "☼",
-    "color": "#d4ad62",
-    "text": "#39382e",
-    "desc": "Build a morning routine that fits your real life."
-  },
-  {
-    "id": "b004",
-    "title": "The Unhurried Mind",
-    "cat": "Confidence",
-    "price": 13.5,
-    "author": "Carl Weiss",
-    "icon": "〰",
-    "color": "#586788",
-    "desc": "Find more calm in a world that asks for more."
-  },
-  {
-    "id": "b005",
-    "title": "Begin Again Gently",
-    "cat": "Confidence",
-    "price": 12.5,
-    "author": "Farah Ali",
-    "icon": "❋",
-    "color": "#bd705f",
-    "desc": "A kinder way to move through change."
-  },
-  {
-    "id": "b006",
-    "title": "Quiet Confidence",
-    "cat": "Confidence",
-    "price": 14,
-    "author": "Lena Hart",
-    "icon": "✺",
-    "color": "#75834f",
-    "desc": "Trust yourself, speak clearly, take up space."
-  },
-  {
-    "id": "b007",
-    "title": "Your First Job, Well Done",
-    "cat": "Career",
-    "price": 16,
-    "author": "Arjun Sen",
-    "icon": "↗",
-    "color": "#49716a",
-    "desc": "A practical companion for starting your career."
-  },
-  {
-    "id": "b008",
-    "title": "Speak Up Simply",
-    "cat": "Career",
-    "price": 13,
-    "author": "Meera Rao",
-    "icon": "✳",
-    "color": "#bd704b",
-    "desc": "Make your ideas clear and your voice heard."
-  },
-  {
-    "id": "b009",
-    "title": "Rupee by Rupee",
-    "cat": "Money",
-    "price": 10,
-    "author": "Sanjay Iyer",
-    "icon": "₹",
-    "color": "#536840",
-    "desc": "A refreshingly simple guide to personal finance."
-  },
-  {
-    "id": "b010",
-    "title": "The Calm Budget",
-    "cat": "Money",
-    "price": 12,
-    "author": "Tom Okafor",
-    "icon": "◉",
-    "color": "#cfab65",
-    "text": "#39382e",
-    "desc": "Make a money plan you can actually stick to."
-  },
-  {
-    "id": "b011",
-    "title": "Linux for the Curious",
-    "cat": "Linux & command line",
-    "price": 18,
-    "author": "Aditi Sharma",
-    "icon": "⌘",
-    "color": "#313b56",
-    "desc": "Get comfortable at the command line, one command at a time.",
-    "tag": "Bestseller"
-  },
-  {
-    "id": "b012",
-    "title": "The Linux Command Line",
-    "cat": "Linux & command line",
-    "price": 22,
-    "author": "William Shotts",
-    "icon": "$_",
-    "color": "#243a36",
-    "desc": "A complete introduction to the Linux command line."
-  },
-  {
-    "id": "b013",
-    "title": "Shell Scripts Made Simple",
-    "cat": "Linux & command line",
-    "price": 19,
-    "author": "Kara Benton",
-    "icon": "#!",
-    "color": "#9a6548",
-    "desc": "Automate the repetitive stuff with practical shell scripts."
-  },
-  {
-    "id": "b014",
-    "title": "Python, Step by Step",
-    "cat": "Python",
-    "price": 17,
-    "author": "Rohan Mehta",
-    "icon": "Py",
-    "color": "#426b80",
-    "desc": "Learn Python by building small, useful projects.",
-    "tag": "Reader favourite"
-  },
-  {
-    "id": "b015",
-    "title": "Automate the Boring Stuff",
-    "cat": "Python",
-    "price": 24,
-    "author": "Al Sweigart",
-    "icon": "⚙",
-    "color": "#b38d45",
-    "text": "#29291f",
-    "desc": "Practical programming for total beginners."
-  },
-  {
-    "id": "b016",
-    "title": "Python Projects for Beginners",
-    "cat": "Python",
-    "price": 20,
-    "author": "L. N. Harper",
-    "icon": "{ }",
-    "color": "#485b8a",
-    "desc": "Build confidence through hands-on Python projects."
-  },
-  {
-    "id": "b017",
-    "title": "Generative AI, Clearly",
-    "cat": "Generative AI",
-    "price": 21,
-    "author": "Maya Krishnan",
-    "icon": "✳",
-    "color": "#704c83",
-    "desc": "Understand the ideas behind the tools changing our world.",
-    "tag": "New"
-  },
-  {
-    "id": "b018",
-    "title": "The Everyday Prompt",
-    "cat": "Generative AI",
-    "price": 16,
-    "author": "Noah Kim",
-    "icon": "✧",
-    "color": "#3d6c70",
-    "desc": "A practical guide to working creatively with AI."
-  },
-  {
-    "id": "b019",
-    "title": "Building with LLMs",
-    "cat": "Generative AI",
-    "price": 27,
-    "author": "S. Patel & J. Wong",
-    "icon": "AI",
-    "color": "#3f506e",
-    "desc": "From first prompt to a useful AI-powered application."
-  },
-  {
-    "id": "b020",
-    "title": "Designing Data-Intensive Apps",
-    "cat": "Technology",
-    "price": 29,
-    "author": "Martin Kleppmann",
-    "icon": "◈",
-    "color": "#7c553e",
-    "desc": "The big ideas behind reliable, scalable systems."
-  },
-  {
-    "id": "b021",
-    "title": "The Pragmatic Programmer",
-    "cat": "Technology",
-    "price": 25,
-    "author": "David Thomas & Andrew Hunt",
-    "icon": "</>",
-    "color": "#394c4a",
-    "desc": "A timeless guide to becoming a better programmer.",
-    "tag": "Bestseller"
-  },
-  {
-    "id": "b022",
-    "title": "Clean Code",
-    "cat": "Technology",
-    "price": 24,
-    "author": "Robert C. Martin",
-    "icon": "{ }",
-    "color": "#536783",
-    "desc": "Write code that is clear, considered, and maintainable."
-  },
-  {
-    "id": "b023",
-    "title": "Atomic Habits",
-    "cat": "Habits",
-    "price": 18,
-    "author": "James Clear",
-    "icon": "✦",
-    "color": "#547264",
-    "desc": "Tiny changes, remarkable results.",
-    "tag": "Bestseller"
-  },
-  {
-    "id": "b024",
-    "title": "The Confidence Code",
-    "cat": "Confidence",
-    "price": 17,
-    "author": "Katty Kay & Claire Shipman",
-    "icon": "✹",
-    "color": "#b87457",
-    "desc": "The science and art of self-assurance."
-  },
-  {
-    "id": "b025",
-    "title": "Deep Work",
-    "cat": "Career",
-    "price": 16,
-    "author": "Cal Newport",
-    "icon": "◉",
-    "color": "#3d526a",
-    "desc": "Rules for focused success in a distracted world."
-  },
-  {
-    "id": "b026",
-    "title": "I Will Teach You to Be Rich",
-    "cat": "Money",
-    "price": 19,
-    "author": "Ramit Sethi",
-    "icon": "$",
-    "color": "#687247",
-    "desc": "A no-nonsense guide to getting your money right."
-  },
-  {
-    "id": "b027",
-    "title": "Learning JavaScript",
-    "cat": "Technology",
-    "price": 23,
-    "author": "Ethan Brown",
-    "icon": "JS",
-    "color": "#be9a4c",
-    "text": "#28251e",
-    "desc": "A hands-on guide to modern JavaScript."
-  },
-  {
-    "id": "b028",
-    "title": "The Creative Act",
-    "cat": "Creativity",
-    "price": 20,
-    "author": "Rick Rubin",
-    "icon": "✺",
-    "color": "#b9768b",
-    "desc": "A way of being, making, and noticing."
-  },
-  {
-    "id": "b029",
-    "title": "Steal Like an Artist",
-    "cat": "Creativity",
-    "price": 14,
-    "author": "Austin Kleon",
-    "icon": "✎",
-    "color": "#52746c",
-    "desc": "10 things nobody told you about being creative."
-  },
-  {
-    "id": "b030",
-    "title": "Make Time",
-    "cat": "Habits",
-    "price": 17,
-    "author": "Jake Knapp & John Zeratsky",
-    "icon": "◷",
-    "color": "#55758b",
-    "desc": "How to focus on what matters every day."
-  },
-  {
-    "id": "b031",
-    "title": "Journey to FDE",
-    "cat": "Technology",
-    "price": 20,
-    "author": "Veerababu Narni",
-    "icon": "↗",
-    "color": "#bd714b",
-    "desc": "A practical journey into forward-deployed engineering."
-  },
-  {
-    "id": "b032",
-    "title": "Master Multicloud Using AI",
-    "cat": "Generative AI",
-    "price": 24,
-    "author": "Veerababu Narni",
-    "icon": "☁",
-    "color": "#426b80",
-    "desc": "Explore AI-powered approaches to working across multicloud environments."
-  }
+ {
+  "product_id": "b001",
+  "name": "Small Steps, Long Roads",
+  "category": "habits",
+  "price": 15,
+  "emoji": "📘",
+  "description": "Nisha Das"
+ },
+ {
+  "product_id": "b002",
+  "name": "The Ten-Minute Start",
+  "category": "habits",
+  "price": 12,
+  "emoji": "📘",
+  "description": "Rohit Menon"
+ },
+ {
+  "product_id": "b003",
+  "name": "Mornings That Work",
+  "category": "habits",
+  "price": 11.5,
+  "emoji": "📘",
+  "description": "Priya Kulkarni"
+ },
+ {
+  "product_id": "b004",
+  "name": "The Unhurried Mind",
+  "category": "mindset",
+  "price": 13.5,
+  "emoji": "📘",
+  "description": "Carl Weiss"
+ },
+ {
+  "product_id": "b005",
+  "name": "Begin Again Gently",
+  "category": "mindset",
+  "price": 12.5,
+  "emoji": "📘",
+  "description": "Farah Ali"
+ },
+ {
+  "product_id": "b006",
+  "name": "Quiet Confidence",
+  "category": "mindset",
+  "price": 14,
+  "emoji": "📘",
+  "description": "Lena Hart"
+ },
+ {
+  "product_id": "b007",
+  "name": "Your First Job, Well Done",
+  "category": "career",
+  "price": 16,
+  "emoji": "📘",
+  "description": "Arjun Sen"
+ },
+ {
+  "product_id": "b008",
+  "name": "Speak Up Simply",
+  "category": "career",
+  "price": 13,
+  "emoji": "📘",
+  "description": "Meera Rao"
+ },
+ {
+  "product_id": "b009",
+  "name": "Rupee by Rupee",
+  "category": "money",
+  "price": 10,
+  "emoji": "📘",
+  "description": "Sanjay Iyer"
+ },
+ {
+  "product_id": "b010",
+  "name": "The Calm Budget",
+  "category": "money",
+  "price": 12,
+  "emoji": "📘",
+  "description": "Tom Okafor"
+ }
 ]
