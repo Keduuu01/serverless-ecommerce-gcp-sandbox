@@ -119,7 +119,7 @@ gcloud run services proxy mindforge --region us-central1 --port 8080
 
 ## Optional: Cloud CDN + Cloud Armor
 
-Answer `y` to "Put Cloud CDN + Cloud Armor in front of the store?" in Step 1, or on an existing repo set the GitHub variables `ENABLE_CDN_ARMOR=true` and `ENABLE_API_GATEWAY=true` and re-run **Infra**.
+Answer `y` to "Put Cloud CDN + Cloud Armor in front of the store?" in Step 1, or on an existing repo set the GitHub variable `ENABLE_CDN_ARMOR=true` and re-run **Infra**. API Gateway is created automatically as the load balancer's backend.
 
 What you get (`terraform/cdn_armor.tf`):
 - A global HTTPS load balancer with a static IP. Port 80 redirects to HTTPS. The certificate uses `<ip>.sslip.io` unless you set the GitHub variable `LB_DOMAIN` (point an A record at the `lb_ip` output). Google-managed certificates take up to about an hour to become ACTIVE.

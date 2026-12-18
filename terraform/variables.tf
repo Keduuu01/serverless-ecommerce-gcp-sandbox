@@ -33,7 +33,7 @@ variable "smtp_from_email" { type = string }
 variable "enable_cdn_armor" {
   type        = bool
   default     = false
-  description = "Put a global HTTPS load balancer with Cloud CDN and Cloud Armor in front of API Gateway. Requires enable_api_gateway = true."
+  description = "Put a global HTTPS load balancer with Cloud CDN and Cloud Armor in front of API Gateway. Also creates the API Gateway, so enable_api_gateway is not needed."
 }
 variable "lb_domain" {
   type        = string

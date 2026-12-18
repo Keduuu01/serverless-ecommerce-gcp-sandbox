@@ -1,5 +1,5 @@
 # Optional edge layer: global external Application Load Balancer + Cloud CDN + Cloud Armor.
-# Created only when enable_cdn_armor = true, and it needs enable_api_gateway = true.
+# Created only when enable_cdn_armor = true (this also creates the API Gateway it points to).
 #
 #   Customer -> HTTPS LB -> Cloud Armor (WAF, rate limit) -> Cloud CDN -> serverless NEG -> API Gateway -> Cloud Run
 #
@@ -29,12 +29,6 @@ resource "google_compute_security_policy" "armor" {
   description = "WAF + rate limiting for MindForge Books"
   type        = "CLOUD_ARMOR"
 
-  lifecycle {
-    precondition {
-      condition     = var.enable_api_gateway
-      error_message = "enable_cdn_armor needs enable_api_gateway = true: API Gateway is the backend behind the load balancer."
-    }
-  }
 
   adaptive_protection_config {
     layer_7_ddos_defense_config { enable = true }
