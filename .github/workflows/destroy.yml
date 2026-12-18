@@ -20,6 +20,8 @@ jobs:
       TF_VAR_project_id: ${{ secrets.GCP_PROJECT_ID }}
       TF_VAR_region: ${{ vars.GCP_REGION || 'us-central1' }}
       TF_VAR_enable_api_gateway: ${{ vars.ENABLE_API_GATEWAY || 'false' }}
+      TF_VAR_enable_cdn_armor: ${{ vars.ENABLE_CDN_ARMOR || 'false' }}
+      TF_VAR_lb_domain: ${{ vars.LB_DOMAIN || '' }}
       # Required variables that do not matter when destroying
       TF_VAR_alarm_email: unused@example.com
       TF_VAR_smtp_host: unused
