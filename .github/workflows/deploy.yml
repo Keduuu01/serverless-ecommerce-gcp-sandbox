@@ -72,9 +72,5 @@ jobs:
             echo "### Deployed"
             echo "- Image: \`$IMAGE\`"
             echo "- Cloud Run URL (IAM-protected): $URL"
-            if [ "${{ vars.ENABLE_CDN_ARMOR }}" = "true" ]; then
-              echo "- Cloud Run only accepts traffic from the load balancer: open the Public URL from the Infra run summary"
-            else
-              echo "- Private access: \`gcloud run services proxy $SERVICE --region $REGION --port 8080\`"
-            fi
+            echo "- Private access: \`gcloud run services proxy $SERVICE --region $REGION --port 8080\`"
           } >> "$GITHUB_STEP_SUMMARY"

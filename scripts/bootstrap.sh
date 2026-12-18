@@ -77,13 +77,7 @@ gcloud iam service-accounts keys create "$KEY_FILE" --iam-account="$SA_EMAIL" --
 read -rp "Alert email: " ALARM_EMAIL
 read -rp "Gmail address for sending mail: " SMTP_USER
 read -rsp "Gmail App Password: " SMTP_PASSWORD; echo
-read -rp "Put Cloud CDN + Cloud Armor in front of the store (public HTTPS load balancer)? (y/N): " EDGE
-case "$(printf %s "$EDGE" | tr '[:upper:]' '[:lower:]')" in y|yes) ENABLE_EDGE=true; GATEWAY=n ;; *) ENABLE_EDGE=false ;; esac
-if [ "$ENABLE_EDGE" = true ]; then
-  echo "CDN + Armor gives the public URL, so API Gateway is skipped."
-else
-  read -rp "Create a public URL with API Gateway? (y/N): " GATEWAY
-fi
+read -rp "Create a public URL with API Gateway? (y/N): " GATEWAY
 
 gh secret set GCP_PROJECT_ID -R "$REPO" --body "$PROJECT_ID"
 gh secret set GCP_SA_KEY -R "$REPO" < "$KEY_FILE"
@@ -95,7 +89,6 @@ printf %s "$SMTP_USER" | gh secret set SMTP_FROM_EMAIL -R "$REPO"
 printf %s "$SMTP_PASSWORD" | gh secret set SMTP_PASSWORD -R "$REPO"
 case "$(printf %s "$GATEWAY" | tr '[:upper:]' '[:lower:]')" in y|yes) ENABLE=true ;; *) ENABLE=false ;; esac
 gh variable set ENABLE_API_GATEWAY -R "$REPO" --body "$ENABLE"
-gh variable set ENABLE_CDN_ARMOR -R "$REPO" --body "$ENABLE_EDGE"
 gh variable set GCP_REGION -R "$REPO" --body "$REGION"
 
 # Marker that infra.yml checks: without it the pipeline refuses to start

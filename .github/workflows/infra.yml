@@ -1,6 +1,6 @@
 name: Infra
 # STEP 2 of 3 (step 1 is scripts/bootstrap.sh in VS Code; step 3 is deploy.yml).
-# Terraform: Cloud Run, Firestore, Pub/Sub, Identity Platform, monitoring, bucket, gateway, CDN + Armor.
+# Terraform: Cloud Run, Firestore, Pub/Sub, Identity Platform, monitoring, bucket, gateway.
 # Runs on every push to main; a push that changes nothing in terraform/ is a no-op.
 on:
   push:
@@ -25,8 +25,6 @@ jobs:
       TF_VAR_smtp_password: ${{ secrets.SMTP_PASSWORD }}
       TF_VAR_smtp_from_email: ${{ secrets.SMTP_FROM_EMAIL }}
       TF_VAR_enable_api_gateway: ${{ vars.ENABLE_API_GATEWAY || 'false' }}
-      TF_VAR_enable_cdn_armor: ${{ vars.ENABLE_CDN_ARMOR || 'false' }}
-      TF_VAR_lb_domain: ${{ vars.LB_DOMAIN || '' }}
     steps:
       - name: Require bootstrap
         run: |
@@ -79,6 +77,4 @@ jobs:
             echo "- Frontend bucket: \`$(terraform -chdir=terraform output -raw frontend_bucket)\`"
             PUBLIC_URL="$(terraform -chdir=terraform output -raw public_url)"
             [ -z "$PUBLIC_URL" ] || echo "- Public URL: $PUBLIC_URL"
-            LB_IP="$(terraform -chdir=terraform output -raw lb_ip)"
-            [ -z "$LB_IP" ] || echo "- Load balancer IP: \`$LB_IP\` (Cloud CDN + Cloud Armor \`$(terraform -chdir=terraform output -raw armor_policy)\`). The HTTPS certificate can take up to an hour to become ACTIVE."
           } >> "$GITHUB_STEP_SUMMARY"

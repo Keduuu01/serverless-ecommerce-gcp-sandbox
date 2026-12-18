@@ -28,32 +28,3 @@ variable "smtp_password" {
   sensitive = true
 }
 variable "smtp_from_email" { type = string }
-
-# ---------- Cloud CDN + Cloud Armor (cdn_armor.tf) ----------
-variable "enable_cdn_armor" {
-  type        = bool
-  default     = false
-  description = "Put a global HTTPS load balancer with Cloud CDN and Cloud Armor in front of Cloud Run. Cannot be combined with enable_api_gateway."
-}
-variable "lb_domain" {
-  type        = string
-  default     = ""
-  description = "Domain for the load balancer certificate. Leave empty to use <ip>.sslip.io. A custom domain must have an A record pointing at the lb_ip output."
-}
-variable "armor_preview" {
-  type        = bool
-  default     = false
-  description = "true = Cloud Armor only logs what it would block (use first to check for false positives)."
-}
-variable "rate_limit_per_minute" {
-  type    = number
-  default = 300
-}
-variable "checkout_rate_limit_per_minute" {
-  type    = number
-  default = 10
-}
-variable "blocked_ip_ranges" {
-  type    = list(string)
-  default = []
-}

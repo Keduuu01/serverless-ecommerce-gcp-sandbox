@@ -3,18 +3,11 @@
 resource "google_cloud_run_v2_service" "app" {
   name                = local.name
   location            = var.region
-  # Default: reachable from anywhere but private (callers need IAM auth).
-  # With enable_cdn_armor: reachable only through the load balancer, where Cloud Armor and Cloud CDN sit.
-  ingress             = var.enable_cdn_armor ? "INGRESS_TRAFFIC_INTERNAL_LOAD_BALANCER" : "INGRESS_TRAFFIC_ALL"
-  invoker_iam_disabled = var.enable_cdn_armor # the LB cannot send IAM tokens; the sandbox blocks allUsers bindings
+  ingress             = "INGRESS_TRAFFIC_ALL" # still private: callers need IAM auth
   deletion_protection = false
 
   # deploy.yml owns the image; Terraform must not roll it back
   lifecycle {
-    precondition {
-      condition     = !(var.enable_cdn_armor && var.enable_api_gateway)
-      error_message = "enable_cdn_armor and enable_api_gateway cannot both be true: API Gateway cannot reach a service that only accepts load balancer traffic."
-    }
     ignore_changes = [
       template[0].containers[0].image,
       client,

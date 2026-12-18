@@ -4,7 +4,6 @@
 ```mermaid
 flowchart LR
   U[Customer] --> GW[API Gateway, optional] --> R[Cloud Run: mindforge]
-  U -. optional .-> LB[HTTPS LB + Cloud Armor + Cloud CDN] -.-> R
   U -. login .-> IDP[Identity Platform]
   GCS[(Private frontend bucket)] --> R
   R --> FS[(Firestore: products, carts, orders)]
@@ -116,22 +115,6 @@ gcloud run services proxy mindforge --region us-central1 --port 8080
 ```
 
 ---
-
-## Optional: Cloud CDN + Cloud Armor
-
-Answer `y` to "Put Cloud CDN + Cloud Armor in front of the store?" in Step 1, or on an existing repo set the GitHub variable `ENABLE_CDN_ARMOR=true` (and `ENABLE_API_GATEWAY=false`) and re-run **Infra**.
-
-What you get (`terraform/cdn_armor.tf`):
-- A global HTTPS load balancer with a static IP. Port 80 redirects to HTTPS. The certificate uses `<ip>.sslip.io` unless you set the GitHub variable `LB_DOMAIN` (point an A record at the `lb_ip` output). Google-managed certificates take up to about an hour to become ACTIVE.
-- **Cloud Armor** policy `mindforge-armor`: OWASP WAF rules (SQLi, XSS, LFI, RCE, scanners, protocol attacks), rate limit of 300 requests/min per IP (10/min on checkout), optional IP deny list, Adaptive Protection.
-- **Cloud CDN** with `USE_ORIGIN_HEADERS`: `app/main.py` marks products, `config.js` and `index.html` as public (5 min, 1 hour, 1 min) and cart/orders as `private, no-store`, so user data is never cached.
-- Cloud Run switches to "load balancer only" ingress, so nobody can bypass Armor. `gcloud run services proxy` no longer works in this mode; use the public URL.
-
-Tips:
-- Set `armor_preview = true` first to log what Armor would block, then turn it off.
-- Cloud Armor backend rules apply to cache misses only; cache hits are served by the CDN without them.
-- After a frontend change, cached pages can stay up to 60 seconds. To purge sooner: `gcloud compute url-maps invalidate-cdn-cache mindforge-urlmap --path "/*"`.
-- Check the certificate: `gcloud compute ssl-certificates list`.
 
 ## Change something later
 
