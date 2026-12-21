@@ -1,0 +1,63 @@
+# Cloud Monitoring replaces CloudWatch + SNS
+resource "google_monitoring_notification_channel" "email" {
+  display_name = "Brave Books alerts"
+  type         = "email"
+  labels       = { email_address = var.alarm_email }
+}
+
+locals {
+  alerts = {
+    "Cloud Run 5xx errors" = {
+      filter    = "resource.type=\"cloud_run_revision\" AND metric.type=\"run.googleapis.com/request_count\" AND metric.labels.response_code_class=\"5xx\""
+      aligner   = "ALIGN_DELTA"
+      threshold = 4
+    }
+    "High load on the store" = {
+      filter    = "resource.type=\"cloud_run_revision\" AND metric.type=\"run.googleapis.com/request_count\""
+      aligner   = "ALIGN_DELTA"
+      threshold = 500
+    }
+  }
+}
+
+resource "google_monitoring_alert_policy" "a" {
+  for_each              = local.alerts
+  display_name          = "Brave Books - ${each.key}"
+  combiner              = "OR"
+  notification_channels = [google_monitoring_notification_channel.email.id]
+  conditions {
+    display_name = each.key
+    condition_threshold {
+      filter          = each.value.filter
+      comparison      = "COMPARISON_GT"
+      threshold_value = each.value.threshold
+      duration        = "0s"
+      aggregations {
+        alignment_period   = "300s"
+        per_series_aligner = each.value.aligner
+      }
+    }
+  }
+}
+
+resource "google_monitoring_dashboard" "main" {
+  dashboard_json = jsonencode({
+    displayName = "Brave Books"
+    gridLayout = {
+      columns = "2"
+      widgets = [for title, a in local.alerts : {
+        title = title
+        xyChart = {
+          dataSets = [{
+            timeSeriesQuery = {
+              timeSeriesFilter = {
+                filter      = a.filter
+                aggregation = { alignmentPeriod = "300s", perSeriesAligner = a.aligner }
+              }
+            }
+          }]
+        }
+      }]
+    }
+  })
+}

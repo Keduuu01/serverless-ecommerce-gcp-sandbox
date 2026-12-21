@@ -13,7 +13,7 @@ provider "google" {
   region                = var.region
   user_project_override = true
   billing_project       = var.project_id
-  default_labels        = { project = "mindforge", managed_by = "terraform" }
+  default_labels        = { project = "bravebooks", managed_by = "terraform" }
 }
 
 provider "google-beta" {

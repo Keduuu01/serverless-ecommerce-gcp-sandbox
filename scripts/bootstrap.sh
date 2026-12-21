@@ -16,7 +16,7 @@ cd "$(dirname "$0")/.."
 REPO=${1:-Keduuu01/serverless-ecommerce-gcp-sandbox}
 REGION=${REGION:-us-central1}
 SA_NAME=github-actions-deployer
-AR_REPO=mindforge
+AR_REPO=bravebooks
 
 for tool in git gh gcloud; do command -v "$tool" >/dev/null || { echo "Install $tool first"; exit 1; }; done
 gh auth status >/dev/null
@@ -48,8 +48,8 @@ gcloud artifacts repositories describe "$AR_REPO" --location="$REGION" --project
     --location="$REGION" --project "$PROJECT_ID"
 
 # Firestore database (the Actions account cannot create it, so it is made here)
-gcloud firestore databases describe --database=mindforge --project "$PROJECT_ID" >/dev/null 2>&1 ||
-  gcloud firestore databases create --database=mindforge --location="$REGION" --project "$PROJECT_ID"
+gcloud firestore databases describe --database=bravebooks --project "$PROJECT_ID" >/dev/null 2>&1 ||
+  gcloud firestore databases create --database=bravebooks --location="$REGION" --project "$PROJECT_ID"
 
 # 4. Service account for GitHub-hosted Actions
 SA_EMAIL="$SA_NAME@$PROJECT_ID.iam.gserviceaccount.com"

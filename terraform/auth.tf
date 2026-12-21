@@ -10,7 +10,7 @@ resource "google_identity_platform_config" "main" {
 
 resource "google_apikeys_key" "web" {
   name         = "${local.name}-web-${random_id.suffix.hex}"
-  display_name = "MindForge Books web"
+  display_name = "Brave Books web"
   restrictions {
     api_targets { service = "identitytoolkit.googleapis.com" }
     api_targets { service = "securetoken.googleapis.com" }

@@ -1,5 +1,5 @@
 locals {
-  name = "mindforge"
+  name = "bravebooks"
 }
 
 # Firestore replaces DynamoDB.

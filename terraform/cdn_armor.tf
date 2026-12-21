@@ -26,7 +26,7 @@ locals {
 resource "google_compute_security_policy" "armor" {
   count       = local.lb_count
   name        = "${local.name}-armor"
-  description = "WAF + rate limiting for MindForge Books"
+  description = "WAF + rate limiting for Brave Books"
   type        = "CLOUD_ARMOR"
 
 

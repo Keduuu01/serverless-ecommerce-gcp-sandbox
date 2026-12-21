@@ -1,0 +1,84 @@
+name: Infra
+# STEP 2 of 3 (step 1 is scripts/bootstrap.sh in VS Code; step 3 is deploy.yml).
+# Terraform: Cloud Run, Firestore, Pub/Sub, Identity Platform, monitoring, bucket, gateway, CDN + Armor.
+# Runs on every push to main; a push that changes nothing in terraform/ is a no-op.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+concurrency:
+  group: terraform
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  infra:
+    runs-on: ubuntu-latest
+    env:
+      TF_IN_AUTOMATION: "true"
+      TF_VAR_project_id: ${{ secrets.GCP_PROJECT_ID }}
+      TF_VAR_region: ${{ vars.GCP_REGION || 'us-central1' }}
+      TF_VAR_alarm_email: ${{ secrets.ALARM_EMAIL }}
+      TF_VAR_smtp_host: ${{ secrets.SMTP_HOST }}
+      TF_VAR_smtp_port: ${{ secrets.SMTP_PORT || '587' }}
+      TF_VAR_smtp_username: ${{ secrets.SMTP_USERNAME }}
+      TF_VAR_smtp_password: ${{ secrets.SMTP_PASSWORD }}
+      TF_VAR_smtp_from_email: ${{ secrets.SMTP_FROM_EMAIL }}
+      TF_VAR_enable_api_gateway: ${{ vars.ENABLE_API_GATEWAY || 'false' }}
+      TF_VAR_enable_cdn_armor: ${{ vars.ENABLE_CDN_ARMOR || 'false' }}
+      TF_VAR_lb_domain: ${{ vars.LB_DOMAIN || '' }}
+    steps:
+      - name: Require bootstrap
+        run: |
+          if [ "${{ vars.BOOTSTRAP_DONE }}" != "true" ] || [ -z "${{ secrets.GCP_SA_KEY }}" ]; then
+            echo "::error::Bootstrap has not been run. In VS Code run: bash scripts/bootstrap.sh <user/repo>"
+            exit 1
+          fi
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Authenticate to Google Cloud
+        uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ secrets.GCP_SA_KEY }}
+
+      - name: Set up Cloud SDK
+        uses: google-github-actions/setup-gcloud@v2
+
+      - name: Verify bootstrap resources exist
+        run: |
+          gcloud storage buckets describe "gs://${{ secrets.GCP_PROJECT_ID }}-tfstate" >/dev/null ||
+            { echo "::error::State bucket missing. Re-run scripts/bootstrap.sh"; exit 1; }
+          gcloud artifacts repositories describe bravebooks --location="$TF_VAR_region" \
+            --project "${{ secrets.GCP_PROJECT_ID }}" >/dev/null ||
+            { echo "::error::Artifact Registry repo missing. Re-run scripts/bootstrap.sh"; exit 1; }
+          gcloud firestore databases describe --database=bravebooks \
+            --project "${{ secrets.GCP_PROJECT_ID }}" >/dev/null ||
+            { echo "::error::Firestore database missing. Re-run scripts/bootstrap.sh"; exit 1; }
+
+      - name: Set up Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_wrapper: false
+
+      - name: Terraform init
+        run: |
+          terraform -chdir=terraform init -input=false -reconfigure \
+            -backend-config="bucket=${{ secrets.GCP_PROJECT_ID }}-tfstate" \
+            -backend-config="prefix=bravebooks"
+
+      - name: Terraform apply
+        run: terraform -chdir=terraform apply -input=false -auto-approve
+
+      - name: Show outputs
+        run: |
+          {
+            echo "### Infra applied"
+            echo "- Cloud Run service: \`$(terraform -chdir=terraform output -raw service_name)\`"
+            echo "- Frontend bucket: \`$(terraform -chdir=terraform output -raw frontend_bucket)\`"
+            PUBLIC_URL="$(terraform -chdir=terraform output -raw public_url)"
+            [ -z "$PUBLIC_URL" ] || echo "- Public URL: $PUBLIC_URL"
+            LB_IP="$(terraform -chdir=terraform output -raw lb_ip)"
+            [ -z "$LB_IP" ] || echo "- Load balancer IP: \`$LB_IP\` (Cloud CDN + Cloud Armor \`$(terraform -chdir=terraform output -raw armor_policy)\`). The HTTPS certificate can take up to an hour to become ACTIVE."
+          } >> "$GITHUB_STEP_SUMMARY"

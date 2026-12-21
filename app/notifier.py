@@ -11,14 +11,14 @@ SMTP_HOST = os.environ["SMTP_HOST"]
 SMTP_PORT = int(os.environ.get("SMTP_PORT", "587"))
 SMTP_USERNAME = os.environ["SMTP_USERNAME"]
 FROM_EMAIL = os.environ["FROM_EMAIL"]
-FROM_NAME = os.environ.get("FROM_NAME", "MindForge Books")
+FROM_NAME = os.environ.get("FROM_NAME", "Brave Books")
 SMTP_PASSWORD = os.environ["SMTP_PASSWORD"]
 
 
 def build_message(to, d):
     lines = [f"- {i['name']} x{i['qty']}  (${float(i['price']):.2f} each)" for i in d["items"]]
     text = (
-        "Thanks for shopping at MindForge Books!\n\n"
+        "Thanks for shopping at Brave Books!\n\n"
         "Your order has been received:\n\n"
         + "\n".join(lines)
         + f"\n\nTotal: ${float(d['total']):.2f}\n\nWe will let you know when it ships.\n"
@@ -29,12 +29,12 @@ def build_message(to, d):
         for i in d["items"]
     )
     html = (
-        "<p>Thanks for shopping at MindForge Books!</p><p>Your order has been received:</p>"
+        "<p>Thanks for shopping at Brave Books!</p><p>Your order has been received:</p>"
         f"<ul>{rows}</ul><p><b>Total: ${float(d['total']):.2f}</b></p>"
         "<p>We will let you know when it ships.</p>"
     )
     msg = EmailMessage()
-    msg["Subject"] = "Your MindForge Books order confirmation"
+    msg["Subject"] = "Your Brave Books order confirmation"
     msg["From"] = formataddr((FROM_NAME, FROM_EMAIL))
     msg["To"] = to
     msg.set_content(text)

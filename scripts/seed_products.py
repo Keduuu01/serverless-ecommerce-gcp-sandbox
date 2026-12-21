@@ -1,5 +1,5 @@
 """Seed Firestore from data/products.json.
-Run by deploy.yml. Locally: PROJECT_ID=<id> FIRESTORE_DB=mindforge python scripts/seed_products.py
+Run by deploy.yml. Locally: PROJECT_ID=<id> FIRESTORE_DB=bravebooks python scripts/seed_products.py
 """
 import json
 import os
